@@ -1,0 +1,1519 @@
+{
+  "schema": 1,
+  "estimator": "ceil(compact UTF-8 payload bytes/3)",
+  "python": "3.11.15",
+  "sqlite": "3.50.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "baseline": "Full JSON array of authorized, active, verified, shareable project records, including payload and metadata; no provider API was called.",
+  "cold_l1_cache": true,
+  "sizes": [
+    {
+      "active_shared_problem_cards": 1000,
+      "unique_top3": 1.0,
+      "full_injection_bytes_per_question": 500064,
+      "full_injection_tokens_per_question": 166688,
+      "memory_tokens_p95": 96,
+      "local_ms_p95": 105.23,
+      "query_plans": {
+        "L0": [
+          "SEARCH m USING INDEX memory_scope_status (project=? AND status=? AND evidence=? AND privacy=? AND kind=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH es USING COVERING INDEX sqlite_autoindex_ended_sessions_1 (project=? AND session=?)",
+          "CORRELATED SCALAR SUBQUERY 2",
+          "SEARCH et USING COVERING INDEX sqlite_autoindex_ended_tasks_1 (project=? AND session=? AND task=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "L1": [
+          "SEARCH t USING PRIMARY KEY (term=?)",
+          "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH es USING COVERING INDEX sqlite_autoindex_ended_sessions_1 (project=? AND session=?)",
+          "CORRELATED SCALAR SUBQUERY 2",
+          "SEARCH et USING COVERING INDEX sqlite_autoindex_ended_tasks_1 (project=? AND session=? AND task=?)",
+          "CORRELATED SCALAR SUBQUERY 3",
+          "SCAN a VIRTUAL TABLE INDEX 3:",
+          "CORRELATED SCALAR SUBQUERY 4",
+          "SCAN t VIRTUAL TABLE INDEX 3:",
+          "USE TEMP B-TREE FOR GROUP BY",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "L2": [
+          "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH es USING COVERING INDEX sqlite_autoindex_ended_sessions_1 (project=? AND session=?)",
+          "CORRELATED SCALAR SUBQUERY 2",
+          "SEARCH et USING COVERING INDEX sqlite_autoindex_ended_tasks_1 (project=? AND session=? AND task=?)"
+        ]
+      },
+      "tasks": [
+        {
+          "task": "收到的 CSV 双击中文乱码",
+          "expected": [
+            "target-0"
+          ],
+          "returned": [
+            "target-0"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 64,
+          "memory_bytes": 192,
+          "roundtrip_bytes": 612,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 33.37
+        },
+        {
+          "task": "月日互换",
+          "expected": [
+            "target-1"
+          ],
+          "returned": [
+            "target-1"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 63,
+          "memory_bytes": 188,
+          "roundtrip_bytes": 588,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 49.08
+        },
+        {
+          "task": "首行重复",
+          "expected": [
+            "target-2"
+          ],
+          "returned": [
+            "target-2"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 60,
+          "memory_bytes": 179,
+          "roundtrip_bytes": 579,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 58.0
+        },
+        {
+          "task": "BLE 排序",
+          "expected": [
+            "target-3"
+          ],
+          "returned": [
+            "target-3"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 63,
+          "memory_bytes": 188,
+          "roundtrip_bytes": 586,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 44.49
+        },
+        {
+          "task": "色板灰色",
+          "expected": [
+            "target-4"
+          ],
+          "returned": [
+            "target-4"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 61,
+          "memory_bytes": 182,
+          "roundtrip_bytes": 582,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 59.28
+        },
+        {
+          "task": "断行标点",
+          "expected": [
+            "target-5"
+          ],
+          "returned": [
+            "target-5"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 59,
+          "memory_bytes": 176,
+          "roundtrip_bytes": 576,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 120.84
+        },
+        {
+          "task": "插图锯齿",
+          "expected": [
+            "target-6"
+          ],
+          "returned": [
+            "target-6"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 61,
+          "memory_bytes": 182,
+          "roundtrip_bytes": 582,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 54.78
+        },
+        {
+          "task": "回执重复",
+          "expected": [
+            "target-7"
+          ],
+          "returned": [
+            "target-7"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 58,
+          "memory_bytes": 173,
+          "roundtrip_bytes": 573,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 21.89
+        },
+        {
+          "task": "字号漂移",
+          "expected": [
+            "target-8"
+          ],
+          "returned": [
+            "target-8"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 60,
+          "memory_bytes": 179,
+          "roundtrip_bytes": 579,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 105.23
+        },
+        {
+          "task": "右边裁切",
+          "expected": [
+            "target-9"
+          ],
+          "returned": [
+            "target-9"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 60,
+          "memory_bytes": 179,
+          "roundtrip_bytes": 579,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 81.91
+        },
+        {
+          "task": "回执找回",
+          "expected": [
+            "target-10"
+          ],
+          "returned": [
+            "target-10"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 59,
+          "memory_bytes": 175,
+          "roundtrip_bytes": 576,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 48.64
+        },
+        {
+          "task": "复位偏移",
+          "expected": [
+            "target-11"
+          ],
+          "returned": [
+            "target-11"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ],
+            [
+              "L2"
+            ]
+          ],
+          "memory_tokens": 96,
+          "memory_bytes": 288,
+          "roundtrip_bytes": 1063,
+          "tool_calls": 2,
+          "model_calls": 0,
+          "latency_ms": 66.49
+        },
+        {
+          "task": "同名队列",
+          "expected": [
+            "queue-0",
+            "queue-1"
+          ],
+          "returned": [
+            "queue-0",
+            "queue-1"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "ambiguous",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 106,
+          "memory_bytes": 317,
+          "roundtrip_bytes": 695,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 33.15
+        },
+        {
+          "task": "限定平台",
+          "expected": [
+            "queue-0"
+          ],
+          "returned": [
+            "queue-0"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 53,
+          "memory_bytes": 159,
+          "roundtrip_bytes": 558,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 34.37
+        },
+        {
+          "task": "周报格式",
+          "expected": [
+            "order"
+          ],
+          "returned": [
+            "order"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 39,
+          "memory_bytes": 116,
+          "roundtrip_bytes": 498,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 64.27
+        },
+        {
+          "task": "本次覆盖",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "miss",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 0,
+          "memory_bytes": 0,
+          "roundtrip_bytes": 416,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 84.64
+        },
+        {
+          "task": "同域冲突",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "conflict",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 31,
+          "memory_bytes": 92,
+          "roundtrip_bytes": 464,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 50.43
+        },
+        {
+          "task": "预算不足",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "budget_exceeded",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 0,
+          "memory_bytes": 0,
+          "roundtrip_bytes": 428,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 63.34
+        },
+        {
+          "task": "打招呼",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "skip",
+          "layers": [
+            []
+          ],
+          "memory_tokens": 0,
+          "memory_bytes": 0,
+          "roundtrip_bytes": 219,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 0.06
+        },
+        {
+          "task": "接续断点",
+          "expected": [
+            "resume-note"
+          ],
+          "returned": [
+            "resume-note"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 68,
+          "memory_bytes": 204,
+          "roundtrip_bytes": 582,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 41.43
+        }
+      ]
+    },
+    {
+      "active_shared_problem_cards": 10000,
+      "unique_top3": 1.0,
+      "full_injection_bytes_per_question": 4955064,
+      "full_injection_tokens_per_question": 1651688,
+      "memory_tokens_p95": 96,
+      "local_ms_p95": 62.21,
+      "query_plans": {
+        "L0": [
+          "SEARCH m USING INDEX memory_scope_status (project=? AND status=? AND evidence=? AND privacy=? AND kind=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH es USING COVERING INDEX sqlite_autoindex_ended_sessions_1 (project=? AND session=?)",
+          "CORRELATED SCALAR SUBQUERY 2",
+          "SEARCH et USING COVERING INDEX sqlite_autoindex_ended_tasks_1 (project=? AND session=? AND task=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "L1": [
+          "SEARCH t USING PRIMARY KEY (term=?)",
+          "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH es USING COVERING INDEX sqlite_autoindex_ended_sessions_1 (project=? AND session=?)",
+          "CORRELATED SCALAR SUBQUERY 2",
+          "SEARCH et USING COVERING INDEX sqlite_autoindex_ended_tasks_1 (project=? AND session=? AND task=?)",
+          "CORRELATED SCALAR SUBQUERY 3",
+          "SCAN a VIRTUAL TABLE INDEX 3:",
+          "CORRELATED SCALAR SUBQUERY 4",
+          "SCAN t VIRTUAL TABLE INDEX 3:",
+          "USE TEMP B-TREE FOR GROUP BY",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "L2": [
+          "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH es USING COVERING INDEX sqlite_autoindex_ended_sessions_1 (project=? AND session=?)",
+          "CORRELATED SCALAR SUBQUERY 2",
+          "SEARCH et USING COVERING INDEX sqlite_autoindex_ended_tasks_1 (project=? AND session=? AND task=?)"
+        ]
+      },
+      "tasks": [
+        {
+          "task": "收到的 CSV 双击中文乱码",
+          "expected": [
+            "target-0"
+          ],
+          "returned": [
+            "target-0"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 64,
+          "memory_bytes": 192,
+          "roundtrip_bytes": 612,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 33.47
+        },
+        {
+          "task": "月日互换",
+          "expected": [
+            "target-1"
+          ],
+          "returned": [
+            "target-1"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 63,
+          "memory_bytes": 188,
+          "roundtrip_bytes": 588,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 19.57
+        },
+        {
+          "task": "首行重复",
+          "expected": [
+            "target-2"
+          ],
+          "returned": [
+            "target-2"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 60,
+          "memory_bytes": 179,
+          "roundtrip_bytes": 579,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 28.02
+        },
+        {
+          "task": "BLE 排序",
+          "expected": [
+            "target-3"
+          ],
+          "returned": [
+            "target-3"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 63,
+          "memory_bytes": 188,
+          "roundtrip_bytes": 586,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 20.4
+        },
+        {
+          "task": "色板灰色",
+          "expected": [
+            "target-4"
+          ],
+          "returned": [
+            "target-4"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 61,
+          "memory_bytes": 182,
+          "roundtrip_bytes": 582,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 62.21
+        },
+        {
+          "task": "断行标点",
+          "expected": [
+            "target-5"
+          ],
+          "returned": [
+            "target-5"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 59,
+          "memory_bytes": 176,
+          "roundtrip_bytes": 576,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 36.36
+        },
+        {
+          "task": "插图锯齿",
+          "expected": [
+            "target-6"
+          ],
+          "returned": [
+            "target-6"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 61,
+          "memory_bytes": 182,
+          "roundtrip_bytes": 582,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 45.51
+        },
+        {
+          "task": "回执重复",
+          "expected": [
+            "target-7"
+          ],
+          "returned": [
+            "target-7"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 58,
+          "memory_bytes": 173,
+          "roundtrip_bytes": 573,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 33.96
+        },
+        {
+          "task": "字号漂移",
+          "expected": [
+            "target-8"
+          ],
+          "returned": [
+            "target-8"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 60,
+          "memory_bytes": 179,
+          "roundtrip_bytes": 579,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 59.76
+        },
+        {
+          "task": "右边裁切",
+          "expected": [
+            "target-9"
+          ],
+          "returned": [
+            "target-9"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 60,
+          "memory_bytes": 179,
+          "roundtrip_bytes": 579,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 39.21
+        },
+        {
+          "task": "回执找回",
+          "expected": [
+            "target-10"
+          ],
+          "returned": [
+            "target-10"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 59,
+          "memory_bytes": 175,
+          "roundtrip_bytes": 576,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 49.59
+        },
+        {
+          "task": "复位偏移",
+          "expected": [
+            "target-11"
+          ],
+          "returned": [
+            "target-11"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ],
+            [
+              "L2"
+            ]
+          ],
+          "memory_tokens": 96,
+          "memory_bytes": 288,
+          "roundtrip_bytes": 1063,
+          "tool_calls": 2,
+          "model_calls": 0,
+          "latency_ms": 68.18
+        },
+        {
+          "task": "同名队列",
+          "expected": [
+            "queue-0",
+            "queue-1"
+          ],
+          "returned": [
+            "queue-0",
+            "queue-1"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "ambiguous",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 106,
+          "memory_bytes": 317,
+          "roundtrip_bytes": 695,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 44.71
+        },
+        {
+          "task": "限定平台",
+          "expected": [
+            "queue-0"
+          ],
+          "returned": [
+            "queue-0"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 53,
+          "memory_bytes": 159,
+          "roundtrip_bytes": 558,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 29.39
+        },
+        {
+          "task": "周报格式",
+          "expected": [
+            "order"
+          ],
+          "returned": [
+            "order"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 39,
+          "memory_bytes": 116,
+          "roundtrip_bytes": 498,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 36.19
+        },
+        {
+          "task": "本次覆盖",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "miss",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 0,
+          "memory_bytes": 0,
+          "roundtrip_bytes": 416,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 19.08
+        },
+        {
+          "task": "同域冲突",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "conflict",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 31,
+          "memory_bytes": 92,
+          "roundtrip_bytes": 464,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 23.81
+        },
+        {
+          "task": "预算不足",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "budget_exceeded",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 0,
+          "memory_bytes": 0,
+          "roundtrip_bytes": 428,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 24.24
+        },
+        {
+          "task": "打招呼",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "skip",
+          "layers": [
+            []
+          ],
+          "memory_tokens": 0,
+          "memory_bytes": 0,
+          "roundtrip_bytes": 219,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 0.07
+        },
+        {
+          "task": "接续断点",
+          "expected": [
+            "resume-note"
+          ],
+          "returned": [
+            "resume-note"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 68,
+          "memory_bytes": 204,
+          "roundtrip_bytes": 582,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 19.77
+        }
+      ]
+    },
+    {
+      "active_shared_problem_cards": 100000,
+      "unique_top3": 1.0,
+      "full_injection_bytes_per_question": 49505064,
+      "full_injection_tokens_per_question": 16501688,
+      "memory_tokens_p95": 96,
+      "local_ms_p95": 189.79,
+      "query_plans": {
+        "L0": [
+          "SEARCH m USING INDEX memory_scope_status (project=? AND status=? AND evidence=? AND privacy=? AND kind=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH es USING COVERING INDEX sqlite_autoindex_ended_sessions_1 (project=? AND session=?)",
+          "CORRELATED SCALAR SUBQUERY 2",
+          "SEARCH et USING COVERING INDEX sqlite_autoindex_ended_tasks_1 (project=? AND session=? AND task=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "L1": [
+          "SEARCH t USING PRIMARY KEY (term=?)",
+          "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH es USING COVERING INDEX sqlite_autoindex_ended_sessions_1 (project=? AND session=?)",
+          "CORRELATED SCALAR SUBQUERY 2",
+          "SEARCH et USING COVERING INDEX sqlite_autoindex_ended_tasks_1 (project=? AND session=? AND task=?)",
+          "CORRELATED SCALAR SUBQUERY 3",
+          "SCAN a VIRTUAL TABLE INDEX 3:",
+          "CORRELATED SCALAR SUBQUERY 4",
+          "SCAN t VIRTUAL TABLE INDEX 3:",
+          "USE TEMP B-TREE FOR GROUP BY",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "L2": [
+          "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH es USING COVERING INDEX sqlite_autoindex_ended_sessions_1 (project=? AND session=?)",
+          "CORRELATED SCALAR SUBQUERY 2",
+          "SEARCH et USING COVERING INDEX sqlite_autoindex_ended_tasks_1 (project=? AND session=? AND task=?)"
+        ]
+      },
+      "tasks": [
+        {
+          "task": "收到的 CSV 双击中文乱码",
+          "expected": [
+            "target-0"
+          ],
+          "returned": [
+            "target-0"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 64,
+          "memory_bytes": 192,
+          "roundtrip_bytes": 612,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 51.95
+        },
+        {
+          "task": "月日互换",
+          "expected": [
+            "target-1"
+          ],
+          "returned": [
+            "target-1"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 63,
+          "memory_bytes": 188,
+          "roundtrip_bytes": 588,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 24.79
+        },
+        {
+          "task": "首行重复",
+          "expected": [
+            "target-2"
+          ],
+          "returned": [
+            "target-2"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 60,
+          "memory_bytes": 179,
+          "roundtrip_bytes": 579,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 37.26
+        },
+        {
+          "task": "BLE 排序",
+          "expected": [
+            "target-3"
+          ],
+          "returned": [
+            "target-3"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 63,
+          "memory_bytes": 188,
+          "roundtrip_bytes": 586,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 25.9
+        },
+        {
+          "task": "色板灰色",
+          "expected": [
+            "target-4"
+          ],
+          "returned": [
+            "target-4"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 61,
+          "memory_bytes": 182,
+          "roundtrip_bytes": 582,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 190.89
+        },
+        {
+          "task": "断行标点",
+          "expected": [
+            "target-5"
+          ],
+          "returned": [
+            "target-5"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 59,
+          "memory_bytes": 176,
+          "roundtrip_bytes": 576,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 66.25
+        },
+        {
+          "task": "插图锯齿",
+          "expected": [
+            "target-6"
+          ],
+          "returned": [
+            "target-6"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 61,
+          "memory_bytes": 182,
+          "roundtrip_bytes": 582,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 189.79
+        },
+        {
+          "task": "回执重复",
+          "expected": [
+            "target-7"
+          ],
+          "returned": [
+            "target-7"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 58,
+          "memory_bytes": 173,
+          "roundtrip_bytes": 573,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 18.02
+        },
+        {
+          "task": "字号漂移",
+          "expected": [
+            "target-8"
+          ],
+          "returned": [
+            "target-8"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 60,
+          "memory_bytes": 179,
+          "roundtrip_bytes": 579,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 18.15
+        },
+        {
+          "task": "右边裁切",
+          "expected": [
+            "target-9"
+          ],
+          "returned": [
+            "target-9"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 60,
+          "memory_bytes": 179,
+          "roundtrip_bytes": 579,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 18.97
+        },
+        {
+          "task": "回执找回",
+          "expected": [
+            "target-10"
+          ],
+          "returned": [
+            "target-10"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 59,
+          "memory_bytes": 175,
+          "roundtrip_bytes": 576,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 27.05
+        },
+        {
+          "task": "复位偏移",
+          "expected": [
+            "target-11"
+          ],
+          "returned": [
+            "target-11"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ],
+            [
+              "L2"
+            ]
+          ],
+          "memory_tokens": 96,
+          "memory_bytes": 288,
+          "roundtrip_bytes": 1063,
+          "tool_calls": 2,
+          "model_calls": 0,
+          "latency_ms": 39.07
+        },
+        {
+          "task": "同名队列",
+          "expected": [
+            "queue-0",
+            "queue-1"
+          ],
+          "returned": [
+            "queue-0",
+            "queue-1"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "ambiguous",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 106,
+          "memory_bytes": 317,
+          "roundtrip_bytes": 695,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 21.92
+        },
+        {
+          "task": "限定平台",
+          "expected": [
+            "queue-0"
+          ],
+          "returned": [
+            "queue-0"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0",
+              "L1"
+            ]
+          ],
+          "memory_tokens": 53,
+          "memory_bytes": 159,
+          "roundtrip_bytes": 558,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 21.02
+        },
+        {
+          "task": "周报格式",
+          "expected": [
+            "order"
+          ],
+          "returned": [
+            "order"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 39,
+          "memory_bytes": 116,
+          "roundtrip_bytes": 498,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 16.63
+        },
+        {
+          "task": "本次覆盖",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "miss",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 0,
+          "memory_bytes": 0,
+          "roundtrip_bytes": 416,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 31.87
+        },
+        {
+          "task": "同域冲突",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "conflict",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 31,
+          "memory_bytes": 92,
+          "roundtrip_bytes": 464,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 18.99
+        },
+        {
+          "task": "预算不足",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "budget_exceeded",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 0,
+          "memory_bytes": 0,
+          "roundtrip_bytes": 428,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 19.27
+        },
+        {
+          "task": "打招呼",
+          "expected": [],
+          "returned": [],
+          "extra": [],
+          "matched": true,
+          "outcome": "skip",
+          "layers": [
+            []
+          ],
+          "memory_tokens": 0,
+          "memory_bytes": 0,
+          "roundtrip_bytes": 219,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 0.06
+        },
+        {
+          "task": "接续断点",
+          "expected": [
+            "resume-note"
+          ],
+          "returned": [
+            "resume-note"
+          ],
+          "extra": [],
+          "matched": true,
+          "outcome": "hit",
+          "layers": [
+            [
+              "L0"
+            ]
+          ],
+          "memory_tokens": 68,
+          "memory_bytes": 204,
+          "roundtrip_bytes": 582,
+          "tool_calls": 1,
+          "model_calls": 0,
+          "latency_ms": 17.75
+        }
+      ]
+    }
+  ],
+  "p95_token_growth": 0.0
+}

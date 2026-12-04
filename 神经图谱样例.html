@@ -1,0 +1,2437 @@
+<!doctype html>
+<html lang="zh-CN" data-appearance="regular">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>THE LIGHT OF MEMORY</title>
+<script src="./web/appearance.js"></script>
+<!-- 发布时填写作者署名与本作品的 GitHub 仓库地址。 -->
+<meta name="author" content="sixgod279">
+<meta name="github-repository" content="https://github.com/sixgod279/The-Light-of-Memory">
+<style>
+:root {
+  color-scheme: dark;
+  --void: #060c16;
+  --ink: #eaf1fa;
+  --soft: #b8c7d9;
+  --quiet: #91a5bc;
+  --border: rgba(165, 193, 222, .19);
+  --accent: #99e5e7;
+  --gold: #f2ca8b;
+  --mono: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+  --sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  font: 15px/1.55 var(--sans);
+  background: var(--void);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body {
+  min-width: 0;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 14% 26%, rgba(49, 92, 130, .19), transparent 37%),
+    radial-gradient(ellipse at 89% 15%, rgba(73, 68, 110, .14), transparent 38%),
+    radial-gradient(ellipse at 49% 69%, #081a29 0%, #050d17 43%, #030710 79%);
+}
+h1, h2, h3, h4, p, ol, ul, blockquote { margin: 0; }
+h1, h2, h3, h4 { text-wrap: balance; }
+button, input, select { color: inherit; font: inherit; }
+button, select, summary { cursor: pointer; }
+button, input, select {
+  border: 1px solid var(--border);
+  background-color: rgba(14, 29, 46, .72);
+  border-radius: 9px;
+}
+button { padding: 7px 12px; line-height: 1.4; }
+button:hover, select:hover, input:hover { border-color: rgba(151, 219, 225, .55); }
+button:active { transform: translateY(1px); }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+small, .muted, .quiet, label { color: var(--quiet); }
+button.quiet { min-height: 32px; color: var(--soft); }
+.console {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1920px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: clamp(216px, 19vw, 294px) minmax(0, 1fr) clamp(240px, 22vw, 334px);
+  gap: clamp(10px, 1.25vw, 24px);
+  align-items: stretch;
+  min-height: 670px;
+  height: 100vh;
+  height: 100svh;
+  padding: clamp(16px, 2.5vh, 34px) clamp(14px, 1.6vw, 30px);
+}
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(17px, 1.55vw, 27px);
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #39516a transparent;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(132, 184, 202, .085), transparent 52%),
+    linear-gradient(131deg, rgba(29, 47, 65, .57), rgba(12, 23, 39, .49) 50%, rgba(24, 39, 58, .49));
+  box-shadow: inset 0 1px 0 rgba(223, 240, 255, .07), 0 14px 42px rgba(0, 4, 14, .2);
+  backdrop-filter: blur(18px) saturate(120%);
+}
+.panel > * { flex-shrink: 0; min-width: 0; }
+.panel.left {
+  border-color: rgba(191,226,243,.39) rgba(126,184,208,.24) rgba(127,185,213,.19) rgba(180,218,238,.33);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(176,230,255,.12), transparent 38%),
+    linear-gradient(118deg, transparent 8%, rgba(185,237,255,.035) 19%, transparent 34%),
+    linear-gradient(148deg, rgba(100,153,183,.09), rgba(10,27,43,.19) 50%, rgba(73,143,170,.09));
+  backdrop-filter: blur(3px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(224,248,255,.25), inset 1px 0 1px rgba(173,229,251,.08),
+    inset 0 -1px 0 rgba(147,210,234,.08), 0 8px 30px rgba(0,6,16,.22);
+}
+.brand { display: flex; gap: 11px; align-items: center; }
+.brandmark {
+  display: inline-grid; place-items: center; flex: 0 0 38px; height: 38px;
+  color: var(--gold); font-family: Georgia, serif; font-size: 28px;
+}
+.brand h1 { font: 600 clamp(16px, 1.35vw, 22px)/1.12 var(--sans); letter-spacing: .09em; }
+.count { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; }
+.count strong { font: 500 clamp(42px, 4vw, 64px)/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.055em; }
+.count span { color: var(--soft); font-size: 13px; }
+.search { min-width: 0; position: relative; }
+.search input, .left select {
+  width: 100%; min-height: 37px; padding: 7px 10px; outline-offset: 2px;
+  font-size: 13px; background-color: rgba(4, 13, 25, .48);
+}
+.search input::placeholder { color: #93a5ba; }
+select option { color: var(--ink); background: #0e1c2a; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.section-head h2, .logs h2, .moods h2 { font-size: 16px; font-weight: 620; letter-spacing: .045em; }
+.section-head small { font-size: 11px; color: var(--quiet); }
+.moods, .logs { padding-top: 18px; border-top: 1px solid var(--border); }
+.mood-row { margin-top: 13px; }
+.mood-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 6px; font-size: 13px; }
+.mood-caption small { font-size: 11px; color: var(--soft); }
+.moods .experiment-label {font:11px/1.4 var(--sans);color:var(--quiet)}
+.mood-basis {margin-top:8px;color:var(--soft);font-size:11px;line-height:1.6}
+.mood-basis p {margin:5px 0;overflow-wrap:anywhere}
+.meter {
+  position: relative; isolation: isolate; display: flex; overflow: hidden;
+  height: 13px; padding: 1px; border-radius: 8px;
+  border: 1px solid rgba(150,210,227,.33);
+  background: rgba(4,19,30,.2);
+}
+.meter::after {
+  content: ""; position: absolute; pointer-events: none; inset: 0; border-radius: inherit;
+  background: linear-gradient(177deg, rgba(223,255,255,.13), transparent 25% 80%, rgba(154,228,244,.07));
+  box-shadow: inset 0 1px 0 rgba(229,254,255,.19);
+}
+.meter i {
+  position: relative; flex: 0 0 var(--fill); overflow: hidden; height: 100%;
+  color: var(--tone);
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, currentColor 16%, transparent) 66%, transparent);
+}
+.meter i::before, .meter i::after {
+  content: ""; position: absolute; inset: 0 -43px;
+  background-repeat: repeat-x; background-size: 43px 100%;
+  animation: mood-photons 4.3s linear infinite;
+}
+.meter i::before {
+  background-image:
+    radial-gradient(circle at 3px 63%, currentColor .65px, transparent 1.65px),
+    radial-gradient(circle at 10px 32%, currentColor .45px, transparent 1.15px),
+    radial-gradient(circle at 15px 77%, currentColor .7px, transparent 1.55px),
+    radial-gradient(circle at 20px 47%, #f0ffff .45px, currentColor .95px, transparent 2.2px),
+    radial-gradient(circle at 28px 23%, currentColor .45px, transparent 1.05px),
+    radial-gradient(circle at 31px 68%, currentColor .6px, transparent 1.65px),
+    radial-gradient(circle at 37px 41%, currentColor .6px, transparent 1.4px);
+}
+.meter i::after {
+  opacity: .58;
+  background-image:
+    radial-gradient(circle at 6px 27%, currentColor .6px, transparent 1.25px),
+    radial-gradient(circle at 14px 56%, currentColor .6px, transparent 1.55px),
+    radial-gradient(circle at 24px 81%, currentColor .55px, transparent 1.2px),
+    radial-gradient(ellipse 5px 2.1px at 36px 59%, currentColor, transparent);
+  animation-duration: 6.7s;
+}
+.meter i:nth-child(2) { --drift-delay: -1.7s; }
+.meter i:nth-child(3) { --drift-delay: -2.9s; }
+.meter i::before, .meter i::after { animation-delay: var(--drift-delay, 0s); }
+@keyframes mood-photons { to { transform: translateX(43px); } }
+@media (prefers-reduced-motion: reduce) { .meter i::before, .meter i::after { animation: none; } }
+.logs { margin-top: auto; }
+#logList { display: grid; gap: 9px; list-style: none; padding: 0; margin-top: 12px; }
+#logList li { display: flex; align-items: baseline; gap: 8px; color: var(--soft); font-size: 12px; overflow-wrap: anywhere; }
+#logList time { flex-shrink: 0; font: 11px/1.5 var(--mono); color: var(--quiet); }
+#logList li span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.stage { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
+.viewport { position: relative; flex: 1 1 auto; min-height: 245px; min-width: 0; }
+.viewport canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.stage-controls { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; }
+.stage-controls { padding: 6px 0; }
+.stage-controls button, .stage-controls select { font-size: 12px; min-height: 34px; color: var(--soft); }
+.stage-controls button[aria-pressed=true], .stage-controls button.active { border-color: rgba(119, 201, 210, .54); color: var(--accent); }
+#notice { min-height: 20px; color: var(--quiet); font-size: 12px; text-align: center; }
+.right { gap: 14px; }
+.catalog { display: grid; gap: 13px; }
+.group h3 { margin-bottom: 5px; font-size: 13px; color: var(--soft); font-weight: 650; letter-spacing: .03em; }
+.topic {
+  width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  text-align: left; font-size: 13px; padding: 7px 9px;
+  border: 1px solid transparent; background: transparent;
+}
+.topic small { flex-shrink: 0; color: var(--quiet); font: 11px/1.4 var(--mono); }
+.topic:hover { background: rgba(122, 182, 196, .07); }
+.topic[aria-pressed=true] { background: rgba(69, 148, 165, .16); border-color: rgba(128, 216, 223, .32); color: #c0f4ee; }
+.inspector { margin-top: auto; padding-top: 15px; border-top: 1px solid var(--border); font-size: 13px; }
+.inspector h3 { font-size: 17px; font-weight: 620; margin-bottom: 7px; }
+.inspector p { color: var(--soft); line-height: 1.65; overflow-wrap: anywhere; }
+.inspector small { font-size: 11px; }
+.inspector details { margin: 10px 0; }
+.inspector summary { color: var(--accent); }
+.inspector blockquote { padding: 5px 10px; margin-top: 6px; border-left: 2px solid var(--gold); color: var(--soft); }
+.inspector button { font-size: 12px; }
+@media (max-height: 810px) and (min-width: 901px) {
+  .panel { gap: 11px; padding-top: 16px; padding-bottom: 16px; }
+  .moods, .logs, .inspector { padding-top: 12px; }
+  .mood-row { margin-top: 9px; }
+  .catalog { gap: 8px; }
+  .topic { padding-top: 5px; padding-bottom: 5px; }
+}
+@media (max-width: 1120px) and (min-width: 901px) {
+  .console { grid-template-columns: 210px minmax(0, 1fr) 234px; gap: 8px; padding: 12px; }
+  .panel { padding-left: 13px; padding-right: 13px; border-radius: 17px; }
+}
+@media (max-width: 900px) {
+  .console { grid-template-columns: minmax(210px, .75fr) minmax(0, 1.6fr); height: auto; gap: 12px; padding: 12px; }
+  .left { grid-row: 1; grid-column: 1; }
+  .stage { grid-row: 1; grid-column: 2; min-height: 580px; }
+  .right { grid-row: 2; grid-column: 1/-1; }
+  .right .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel { padding: 18px; }
+}
+@media (max-width: 600px) {
+  .console { display: flex; flex-direction: column; padding: 10px; }
+  .stage { order: -1; min-height: 0; }
+  .viewport { flex: none; height: clamp(285px, 88vw, 400px); min-height: 0; }
+  .panel { gap: 14px; border-radius: 18px; }
+  .count strong { font-size: 43px; }
+  .right .catalog { grid-template-columns: 1fr; }
+  .stage-controls button, .topic { min-height: 40px; }
+}
+.meter i:first-child { border-radius: 5px 0 0 5px; }
+.meter i:last-child { border-radius: 0 5px 5px 0; }
+.mood-key, .matches { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; }
+.mood-key { margin-top: 12px; font-size: 11px; color: var(--soft); }
+.mood-key span { display: inline-flex; gap: 4px; align-items: center; }
+.mood-key i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--tone); }
+.matches { margin: 8px 0 12px; }
+.matches button { padding: 5px 7px; font-size: 12px; }
+.matches button[aria-pressed=true] { color: var(--accent); border-color: rgba(128, 216, 223, .43); }
+.search-results { display: grid; gap: 3px; margin-top: 5px; max-height: 160px; overflow-y: auto; }
+.search-results button { width: 100%; padding: 6px 8px; text-align: left; font-size: 12px; }
+/* Sparse instrument traces continue behind the glass side panels. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: -250px 0 0;
+  pointer-events: none;
+  opacity: .5;
+  background:
+    linear-gradient(to bottom, transparent 8px, #497088 30px, transparent 31px) 7% 0 / 1px 250px repeat-y,
+    linear-gradient(to bottom, transparent 75px, #365577 111px, transparent 113px) 20% 0 / 1px 250px repeat-y,
+    linear-gradient(to bottom, transparent 92px, #436577 107px, transparent 108px) 77% 0 / 1px 250px repeat-y,
+    linear-gradient(to bottom, transparent 132px, #51657c 157px, transparent 158px) 95% 0 / 1px 250px repeat-y;
+  animation: falling-traces 11s linear infinite;
+}
+@keyframes falling-traces { to { transform: translateY(250px); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+.brandmark {
+  border-radius: 13px;
+  border: 1px solid rgba(242, 202, 139, .23);
+  background: radial-gradient(ellipse at 40% 40%, rgba(242, 202, 139, .12), rgba(242, 202, 139, .02));
+}
+.right .group + .group { border-top: 1px solid rgba(165, 193, 222, .12); padding-top: 10px; }
+.right > header h2 { font-size: 20px; }
+@media (min-width: 901px) {
+  .panel.right { align-self: start; width: 100%; max-height: 100%; }
+  .right:has(.inspector[hidden]) .catalog { gap: 16px; }
+}
+.node-choice::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px;
+  border-radius: 50%; vertical-align: .12em; background-color: var(--node-color);
+}
+.node-choice[aria-pressed=true] { background-color: rgba(69, 148, 165, .15); border-color: rgba(128, 216, 223, .43); }
+.search-results small { display: block; margin: 1px 2px 3px; font-size: 11px; }
+.search-results p { font-size: 12px; color: var(--soft); }
+.inspector details p { margin-top: 7px; padding-left: 9px; border-left: 2px solid var(--gold); }
+.inspector p + p { margin-top: 6px; }
+#logList li:first-child time { color: var(--accent); }
+
+/* Optical alignment of the two floating reading surfaces. */
+@media (min-width: 1121px) and (min-height: 800px) {
+  .left { margin-block: 3.8vh; }
+  .panel.right { align-self: center; max-height: calc(100% - 7.6vh); }
+}
+.search input { padding-left: 33px; }
+.search::before, .search::after {
+  position: absolute; content: ""; pointer-events: none; color: #91aebe;
+}
+.search::before { left: 12px; top: 11px; width: 8px; height: 8px; border: 1.4px solid; border-radius: 50%; }
+.search::after { left: 20px; top: 21px; width: 5px; border-top: 1.4px solid; transform: rotate(45deg); }
+.right .group h3 { font-weight: 550; color: #afc3d5; }
+.topic { font-size: 14px; line-height: 1.45; }
+.topic small { min-width: 23px; text-align: center; padding: 1px 4px; color: #a6bac9; background: rgba(121,154,180,.085); border-radius: 5px; }
+.topic[aria-pressed=true] small { color: var(--accent); background: rgba(114,194,195,.12); }
+.stage-controls button { border-radius: 20px; padding-inline: 15px; }
+
+
+
+.panel.right { padding:0; gap:0; }
+.console.layer-transition > .panel { opacity:var(--layer-panel-opacity, 1); will-change:opacity; }
+@media (min-width:901px) {
+  .panel.right { --top-gap:clamp(36px,12vh,115px); align-self:start; margin-top:var(--top-gap); max-height:calc(100% - var(--top-gap)); }
+}
+.category-tabs { --active-tab:3; --tab-pad:5px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); position:sticky; top:0; z-index:2; isolation:isolate; padding:var(--tab-pad); background:rgba(15,29,45,.96); border-bottom:1px solid var(--border); }
+.category-tabs::before, .category-tabs::after { content:""; position:absolute; pointer-events:none; left:var(--tab-pad); width:calc((100% - var(--tab-pad) * 2) / 4); transform:translateX(calc(var(--active-tab, 3) * 100%)); will-change:transform; }
+.category-tabs::before { z-index:0; top:var(--tab-pad); bottom:var(--tab-pad); border-radius:10px; background:rgba(94,189,203,.16); box-shadow:inset 0 1px 0 rgba(190,244,246,.2), 0 2px 10px rgba(4,14,24,.32); transition:transform 380ms cubic-bezier(.26,1.48,.41,1), background-color 180ms ease, box-shadow 180ms ease; }
+.category-tabs::after { z-index:1; bottom:0; height:2px; background:linear-gradient(90deg, transparent 22%, #95dfe5 22% 78%, transparent 78%); transition:transform 420ms cubic-bezier(.22,1.38,.36,1), background 180ms ease; }
+.category-tabs button { position:relative; z-index:1; min-height:38px; padding:5px 2px; border:0; border-radius:10px; background:transparent; color:var(--soft); font-size:13px; transition:color 180ms ease, background-color 180ms ease, transform 220ms cubic-bezier(.26,1.48,.41,1); }
+.category-tabs button:hover:not([aria-selected=true]) { color:var(--ink); background:rgba(151,219,225,.06); }
+.category-tabs button:active { transform:scale(.94); }
+.category-tabs button[aria-selected=true] { color:#bef4f6; background:transparent; font-weight:600; }
+.category-tabs button:focus-visible { outline-offset:-3px; }
+@keyframes tab-panel-in { from { opacity:0; transform:translateX(var(--tab-shift, 14px)); } to { opacity:1; transform:translateX(0); } }
+#catalog.tab-slide { animation:tab-panel-in 320ms cubic-bezier(.22,1.24,.36,1) both; }
+@media (prefers-reduced-motion:reduce) { .category-tabs::before, .category-tabs::after, .category-tabs button { transition:none; } #catalog.tab-slide { animation:none; } }
+#categoryPanel { padding:16px 18px 20px; }
+.right .catalog { display:grid; grid-template-columns:1fr; gap:3px; }
+#categoryPanel .topic { display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px 10px; padding:13px 9px; }
+#categoryPanel .topic + .topic { border-top:1px solid var(--border); }
+.topic .excerpt { grid-column:1/-1; font-size:12px; color:var(--quiet); font-weight:400; line-height:1.65; }
+#categoryPanel .inspector { margin-top:12px; }
+#categoryPanel .inspector:first-child { margin:0 0 16px; padding:0 0 14px; border:0; border-bottom:1px solid var(--border); }
+.library-name {font: 600 13px/1.6 var(--mono); color:var(--accent); overflow-wrap:anywhere}
+.library-name small, .count small {display:block; flex-basis:100%;font:12px/1.6 var(--sans);color:var(--quiet)}
+.source-note { display:block; margin:7px 0; color:var(--accent); overflow-wrap:anywhere }
+#categoryPanel .topic .excerpt {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#categoryPanel .catalog { max-height:36vh;overflow:auto;scrollbar-width:thin }
+.archive-search { padding:18px 18px 15px; border-bottom:1px solid var(--border); }
+.archive-search h2 { margin-bottom:11px; font-size:16px; font-weight:600; letter-spacing:.02em; }
+.archive-search .search { display:block; }
+.archive-search input { background:rgba(5,16,31,.58); }
+.archive-result-count { margin-bottom:7px; color:var(--quiet); font:11px/1.5 var(--mono); }
+#catalog.archive-results { gap:0; }
+#catalog .archive-result {
+  display:block; width:100%; padding:10px 8px; text-align:left; overflow-wrap:anywhere;
+  border:1px solid transparent; border-radius:8px; background:transparent;
+  color:var(--soft); font-size:13px; line-height:1.5;
+}
+#catalog .archive-result + .archive-result { border-top-color:var(--border); }
+#catalog .archive-result:hover, #catalog .archive-result:focus-visible { background:rgba(123,167,210,.08); color:var(--ink); }
+#catalog .archive-result[aria-pressed=true] { border-color:rgba(153,192,231,.4); background:rgba(100,143,189,.14); color:#ddedff; }
+.archive-result::before { box-shadow:0 0 6px var(--node-color); }
+.archive-empty { padding:7px 1px; color:var(--soft); font-size:13px; line-height:1.65; }
+button.reclaim-memory { margin:12px 0 5px; min-height:34px; border-color:rgba(125,218,222,.48); background:rgba(75,158,167,.16); color:#c4f6f2; }
+button.reclaim-memory:hover { background:rgba(75,158,167,.26); }
+.matches {max-height:23vh;overflow:auto;scrollbar-width:thin}
+</style>
+<style>
+.count { display:grid; grid-template-columns:1.13fr .92fr 1.1fr; align-items:end; gap:5px; }
+.count .stat { min-width:0; display:grid; gap:5px; }
+.count .stat strong { font-size:clamp(21px,2.3vw,33px); letter-spacing:-.045em; }
+.count .stat:first-child strong { font-size:clamp(29px,3.1vw,43px); }
+.count .stat:not(:first-child) strong { font-size:clamp(19px,1.95vw,28px); }
+.count .stat span { font-size:11px; white-space:nowrap; }
+.count #scopeNote { grid-column:1/-1; margin-top:3px; }
+.atlas-actions { display:flex; gap:8px; }
+.atlas-actions button { display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:50%; color:#c9dbe7; background:linear-gradient(135deg,#233a4b99,#081521d1); box-shadow:inset 0 1px #d4f4ff12; }
+.atlas-actions button:hover { color:#c6f6f7; border-color:#6aabb8; }
+#aboutDialog,#offlineSettings { width:min(330px,90vw); margin:auto; padding:25px; border:1px solid #537083; border-radius:17px; background:#102031; color:var(--ink); box-shadow:0 24px 75px #0008; }
+#aboutDialog::backdrop,#offlineSettings::backdrop { background:#020914b0; backdrop-filter:blur(4px); }
+#offlineSettings p { color:var(--quiet); font-size:14px; line-height:1.65; margin:12px 0 20px; }
+#offlineSettings form { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+#offlineSettings a { color:var(--accent); }
+#aboutDialog small { font:11px var(--mono); letter-spacing:.12em; }
+#aboutDialog h2 { margin-top:6px; }
+#aboutDialog dl { display:grid; grid-template-columns:auto 1fr; gap:10px; margin:18px 0; font-size:14px; }
+#aboutDialog dt { color:var(--quiet); }
+#aboutDialog dd { margin:0; }
+#aboutDialog a { color:var(--accent); }
+#aboutDialog form { text-align:right; }
+.console { padding-top:72px; }
+.reading { display:none; }
+:root[data-appearance=regular] {
+  --void:#101011; --ink:#eeeef0; --soft:#c3c3c7; --quiet:#a2a2a8; --border:#323235;
+  --accent:#e0e0e3; --gold:#c9c9cd;
+}
+[data-appearance=regular] body { background:var(--void); }
+[data-appearance=regular] body::before,[data-appearance=regular] :is(.viewport,.stage > .stage-controls) { display:none; }
+[data-appearance=regular] .console { padding-top:72px; }
+[data-appearance=regular] :is(.panel,.stage) {
+  margin-block:0; border:1px solid var(--border); border-radius:16px; background:#18181a;
+  box-shadow:none; backdrop-filter:none; scrollbar-color:#49494e transparent;
+}
+[data-appearance=regular] .panel.right { max-height:100%; align-self:start; }
+@media(min-width:901px) {
+  [data-appearance=regular] .left {gap:12px}
+  [data-appearance=regular] .left :is(.moods,.logs){padding-top:12px}
+}
+[data-appearance=regular] :is(.brandmark,.atlas-actions button,.search input,.left select,button.quiet,select option,.stage-controls button) {
+  color:var(--soft); background:#222224; border-color:#37373b; box-shadow:none;
+}
+[data-appearance=regular] :is(#aboutDialog,#offlineSettings,.category-tabs){background:#1d1d20;border-color:#39393e}
+[data-appearance=regular] :is(.topic[aria-pressed=true],.node-choice[aria-pressed=true]) { color:#f4f4f5; background:#2c2c2f; border-color:#4a4a4e; }
+[data-appearance=regular] .category-tabs::before { background:#2f2f34; box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 2px 8px rgba(0,0,0,.32); }
+[data-appearance=regular] .category-tabs::after { background:linear-gradient(90deg, transparent 24%, #d4d4d8 24% 76%, transparent 76%); }
+[data-appearance=regular] .category-tabs button:hover:not([aria-selected=true]) { background:rgba(255,255,255,.05); }
+[data-appearance=regular] .category-tabs button[aria-selected=true] { color:#f4f4f5; background:transparent; }
+[data-appearance=regular] :is(button,a,input,select):focus-visible { outline-color:#cdcdcf; }
+[data-appearance=regular] :is(.topic:hover,.matches button,.reclaim-memory) { background:#29292c; color:var(--ink); border-color:#414145; }
+[data-appearance=regular] :is(.library-name a,.search::before,.search::after) { color:var(--soft); }
+[data-appearance=regular] .meter {height:5px;padding:0;background:#303033;border:0;box-shadow:none}
+[data-appearance=regular] .meter i {background:var(--tone);opacity:.72}
+[data-appearance=regular] .meter::after,[data-appearance=regular] .meter i::before,[data-appearance=regular] .meter i::after {display:none;animation:none}
+[data-appearance=regular] .reading { display:flex; flex-direction:column; flex:1; min-height:0; overflow:hidden; }
+.reading > header { display:flex; align-items:baseline; justify-content:space-between; gap:14px; padding:20px clamp(16px,2vw,32px) 15px; border-bottom:1px solid var(--border); }
+.reading h2 { font-size:clamp(18px,1.7vw,24px); line-height:1.4; font-weight:620; }
+.reading header span { color:var(--quiet); font:12px var(--sans); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.reading-list { overflow:auto; scrollbar-width:thin; padding:0 clamp(10px,1.35vw,22px); }
+.reading-row { width:100%; display:grid; gap:5px; text-align:left; padding:13px 10px; border:0; border-bottom:1px solid #2c2c2f; border-radius:0; background:transparent; }
+.reading-row strong { color:var(--ink); font:550 14px/1.55 var(--sans); overflow-wrap:anywhere; }
+.reading-row small { color:var(--quiet); font-size:12px; line-height:1.5; }
+.reading-row:hover,.reading-row[aria-pressed=true] { background:#262629; }
+.reading-row:focus-visible { outline-offset:-3px; }
+.reading-list > p { color:var(--quiet); padding:22px 10px; font-size:14px; }
+[data-appearance=regular] #notice { min-height:0; }
+[data-appearance=regular] #notice:not(:empty) { text-align:left; padding:8px 16px; border-top:1px solid var(--border); }
+@media(max-width:900px){
+  .console{padding-top:70px}
+  [data-appearance=regular] .reading-list{max-height:70svh}
+  [data-appearance=regular] .stage{min-height:18rem}
+}
+@media(max-width:600px){
+  [data-appearance=regular] .console{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+  [data-appearance=regular] .left{display:contents}
+  [data-appearance=regular] .left > *,[data-appearance=regular] :is(.stage,.right){grid-column:1/-1;grid-row:auto}
+  [data-appearance=regular] .brand{padding:0}
+  [data-appearance=regular] :is(.stage,.right){order:1}
+  [data-appearance=regular] .left :is(.moods,.logs){order:2}
+  [data-appearance=regular] .left .search{grid-column:1}
+  [data-appearance=regular] .left #region{grid-column:2}
+  [data-appearance=regular] .reading-list{max-height:52svh}
+}
+</style>
+</head>
+<body>
+<div class="memory-toolbar"><memory-appearance></memory-appearance>
+<div class="atlas-actions"><button id="settingsOpen" type="button" aria-label="打开项目设置" title="项目设置">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5h4l.6 2.3 1.5.9 2.3-.6 2 3.5-1.7 1.7v3.4l1.7 1.7-2 3.5-2.3-.6-1.5.9-.6 2.3h-4l-.6-2.3-1.5-.9-2.3.6-2-3.5 1.7-1.7v-3.4L3.6 8.6l2-3.5 2.3.6 1.5-.9Z"/><circle cx="12" cy="12" r="3.1"/></svg>
+</button><button id="aboutOpen" type="button" aria-label="查看作者与 GitHub 仓库" aria-haspopup="dialog" title="作者与 GitHub 仓库">
+  <svg viewBox="0 0 16 16" width="23" height="23" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+</button></div>
+</div>
+<main class="console">
+  <aside class="panel left" aria-label="记忆概览">
+    <header class="brand"><span aria-hidden="true" class="brandmark">✧</span><h1 lang="en">THE LIGHT<br>OF MEMORY</h1></header>
+    <div class="library-name">llm-wiki-lab-main<small id="layerName">本地知识库快照</small></div>
+    <div class="count">
+      <div class="stat"><strong id="nodeCount">—</strong><span id="nodeCountLabel">活跃记忆点</span></div>
+      <div class="stat" title="活跃记忆中标注为事实的条目总数"><strong id="factCount">—</strong><span>事实条数</span></div>
+      <div class="stat" title="活跃记忆中标注为待验证或未验证的条目总数"><strong id="pendingCount">—</strong><span>待验证条数</span></div>
+      <small id="scopeNote"></small>
+    </div>
+    <div class="search"><input id="query" type="search" aria-label="搜索记忆" placeholder="搜索记忆、问题或关键词"></div>
+    <select id="region" aria-label="按脑区筛选"><option value="">全部脑区</option></select>
+    <div class="search-results" id="searchResults" hidden></div>
+    <section class="moods">
+      <div class="section-head"><h2>心情分布</h2><span class="experiment-label">实验推测</span></div>
+      <div id="moodRows"></div><div class="mood-key" id="moodKey"></div>
+      <details class="mood-basis"><summary>查看推测依据</summary><div id="moodBasis"></div></details>
+    </section>
+    <section class="logs"><div class="section-head"><h2>最新日志</h2></div><ul id="logList"></ul></section>
+    <button class="quiet" type="button" id="archive"></button>
+  </aside>
+  <section class="stage" aria-label="脑区交互视图">
+    <section class="reading" aria-labelledby="readingTitle">
+      <header><h2 id="readingTitle">记忆库</h2><span id="readingCount"></span></header>
+      <div class="reading-list" id="readingList"></div>
+    </section>
+    <div class="viewport"><canvas id="brain" tabindex="0" aria-label="六脑区三维模型。方向键旋转，数字键一至六选择旋转轴。也可用右栏或记忆列表选择节点。"></canvas></div>
+    <div class="stage-controls"><button id="motion" type="button"></button><button id="detailView" type="button" aria-pressed="false">纤维近景</button><button id="reset" type="button">复位视角</button><button id="browse" type="button" aria-expanded="false">记忆列表</button></div>
+    <footer id="notice" role="status" aria-live="polite"></footer>
+  </section>
+  <aside class="panel right" aria-label="关联记忆索引">
+    <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="关联记忆分类"></div>
+    <section class="archive-search" id="archiveSearch" role="search" aria-labelledby="archiveSearchTitle" hidden>
+      <h2 id="archiveSearchTitle">查找遗忘记忆</h2>
+      <label class="search"><input id="archiveQuery" type="search" aria-label="搜索遗忘记忆" aria-controls="catalog" placeholder="输入关键词或记得的片段" maxlength="160" autocomplete="off" spellcheck="false"></label>
+    </section>
+    <div id="categoryPanel" role="tabpanel">
+      <p class="archive-result-count" id="archiveResultCount" role="status" hidden></p>
+      <div class="catalog" id="catalog"></div>
+      <section class="inspector" id="inspector" aria-label="记忆详情" hidden></section>
+    </div>
+  </aside>
+</main>
+
+<dialog id="offlineSettings" aria-labelledby="offlineSettingsTitle"><h2 id="offlineSettingsTitle">本机项目设置</h2>
+  <p>当前展示的是离线快照。双击项目中的「启动记忆库.cmd」打开工作台，再通过右上角的齿轮调整自动收录和 Obsidian 阅读设置。</p>
+  <form method="dialog"><a href="http://127.0.0.1:8765/?view=settings" target="_blank" rel="noopener">打开已启动的工作台 ↗</a><button autofocus>关闭</button></form></dialog>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle">
+  <small>THE LIGHT OF MEMORY</small>
+  <h2 id="aboutTitle">关于作者</h2>
+  <dl><dt>作者</dt><dd id="aboutAuthor">待公布</dd><dt>GitHub 仓库</dt><dd id="aboutRepository"></dd></dl>
+  <form method="dialog"><button autofocus>关闭</button></form>
+</dialog>
+<script>
+// 本地工作知识库快照，引用边保留原文方向。
+window.wikiSnapshot = {"asOf":"2026-11-29T13:36:40+08:00","nodes":[{"id":"D-01","region":"额叶","section":"表述","group":"行文与沟通规范","title":"结论先行与风险前置","state":"事实 3","scene":"表达规则 · 写作协作","summary":"向团队或 AI 输出周报、评审意见与排查总结时，第一段直接给出结论与阻塞风险，再展开证据与步骤。","evidence":"已确认：所有技术评审和周报模板均采用结论前置结构，减少长文翻找成本。","sourcePath":"demo/01-rules/conclusion-first.md","updated":"2026-11-20T10:15:00+08:00","depth":0.25},{"id":"D-02","region":"额叶","section":"表述","group":"行文与沟通规范","title":"复杂术语配一句白话解释","state":"事实 2","scene":"表达规则 · 文档编写","summary":"在面向跨职能读者的说明文档中，首次出现专业缩写或协议术语时附带一句通俗解释。","evidence":"复盘确认：对外发布 README 与接口文档时补充通俗解释可显著降低上手门槛。","sourcePath":"demo/01-rules/plain-language.md","updated":"2026-11-21T14:20:00+08:00","depth":0.22},{"id":"D-03","region":"额叶","section":"表述","group":"知识入库约定","title":"新结论默认写入待入层再验证","state":"事实 4","scene":"工作流规则 · 记忆治理","summary":"AI 提议的新经验与排障结论统一先落入待入层，经过人工或实测验收后才晋升为生效记忆。","evidence":"已验证：避免未经复测的临时猜测污染后续多轮检索上下文。","sourcePath":"demo/01-rules/inbox-before-active.md","updated":"2026-11-22T09:30:00+08:00","depth":0.45},{"id":"D-04","region":"额叶","section":"表述","group":"知识入库约定","title":"情绪记录仅采纳显式声明","state":"事实 2","scene":"隐私边界 · 情绪统计","summary":"情绪分布只统计用户明确勾选或主动记录的条目，不从普通工作笔记或 AI 回复语气中臆测。","evidence":"已确认：默认关闭情绪采集开关，由用户按项目显式开启。","sourcePath":"demo/01-rules/explicit-mood-only.md","updated":"2026-11-23T16:10:00+08:00","depth":0.35},{"id":"D-05","region":"胼胝体","section":"表述","group":"跨 AI 交接口径","title":"文稿交接保留原文与修订依据","state":"事实 3","scene":"多 AI 协作 · 交接规范","summary":"由一个 AI 起草、另一个 AI 审阅时，交接包必须附带原始需求摘要、约束清单与待复核点。","evidence":"实测通过：交接回执与审阅记录一一对应，避免多轮改稿偏离原始目标。","sourcePath":"demo/01-rules/handoff-receipt.md","updated":"2026-11-25T11:00:00+08:00","depth":0.52},{"id":"D-06","region":"胼胝体","section":"表述","group":"行文与沟通规范","title":"修改建议给出明确备选项","state":"事实 1 · 未验证 1","scene":"交互偏好 · 决策支持","summary":"当存在架构或样式分歧时，优先给出 2 至 3 个带权衡说明的选项，而不是直接替用户拍板。","evidence":"观察记录：带推荐标记的有限选项可明显缩短沟通轮次。","sourcePath":"demo/01-rules/explicit-options.md","updated":"2026-11-26T18:05:00+08:00","depth":0.3},{"id":"D-07","region":"颞叶","section":"技术点","group":"分层检索与 SQLite","title":"L0/L1/L2 分层召回预算控制","state":"事实 5","scene":"检索引擎 · 核心架构","summary":"L0 载入规则与断点，L1 基于词条倒排索引返回中文摘要候选，L2 按主键展开完整详情与来源。","evidence":"1K/10K/100K 基准实测：12 道唯一答案题 Top-3 命中率 100%，P95 载荷稳定 96 估算 Token。","sourcePath":"demo/02-tech/layered-recall.md","updated":"2026-11-28T15:40:00+08:00","depth":0.86},{"id":"D-08","region":"颞叶","section":"技术点","group":"分层检索与 SQLite","title":"SQLite WAL 与事务并发写锁","state":"事实 3","scene":"存储层 · 并发安全","summary":"本地服务与多客户端并发提交事件时，通过事务锁与幂等键避免重复入库与脏写。","evidence":"单元测试覆盖：重复提交相同 idempotency_key 返回同一记录且不重复追加来源。","sourcePath":"demo/02-tech/sqlite-transactions.md","updated":"2026-11-27T13:15:00+08:00","depth":0.78},{"id":"D-09","region":"颞叶","section":"技术点","group":"协议与安全隔离","title":"MCP stdio 逐行 JSON-RPC 传输","state":"事实 3","scene":"协议接入 · MCP","summary":"MCP 适配器严格遵循 UTF-8、每行一条 JSON-RPC 消息的 stdio 约定，日志输出与协议流完全隔离。","evidence":"真实 Codex CLI 宿主冒烟测试通过：完成工具发现、提议、确认与原话展开。","sourcePath":"demo/02-tech/mcp-stdio.md","updated":"2026-11-29T10:00:00+08:00","depth":0.72},{"id":"D-10","region":"胼胝体","section":"技术点","group":"协议与安全隔离","title":"客户端独立凭据与项目级权限","state":"事实 4","scene":"权限模型 · 多 AI 协同","summary":"每个 AI 客户端单独签发令牌，按项目授予读写或只读权限，并支持随时轮换或撤回。","evidence":"HTTP 适配器回归测试验证：只读客户端与未授权项目请求均被 403 拦截。","sourcePath":"demo/02-tech/client-grants.md","updated":"2026-11-28T11:25:00+08:00","depth":0.68},{"id":"D-11","region":"枕叶","section":"技术点","group":"界面与动效","title":"Canvas 三维脑区投影与星空转场","state":"事实 3","scene":"可视化 · 前端渲染","summary":"纯原生 Canvas 绘制六脑区神经纤维与遗忘星空，支持无外部依赖的平滑双向转场与缩减动态适配。","evidence":"已验证：支持 prefers-reduced-motion 与键盘焦点可达性。","sourcePath":"demo/02-tech/canvas-atlas.md","updated":"2026-11-29T12:10:00+08:00","depth":0.64},{"id":"D-12","region":"枕叶","section":"技术点","group":"界面与动效","title":"弹性滑块标签切换与视觉反馈","state":"事实 2","scene":"交互体验 · UI 细节","summary":"分类标签采用弹簧过冲曲线驱动胶囊滑块与内容方向切入，提升切换连贯性与触感。","evidence":"已在常规暗色模式与记忆之光双模式下核验对比度与键盘切换。","sourcePath":"demo/02-tech/spring-tabs.md","updated":"2026-11-29T13:20:00+08:00","depth":0.42},{"id":"D-13","region":"海马","section":"场景","group":"日常知识沉淀","title":"项目经验定期归档目录","state":"目录","scene":"检索层目录 · 归档索引","summary":"按周期汇总已验证的问题卡、设计决策与常用脚本，形成可快速检索的项目里程碑索引。","evidence":"目录条目：覆盖导出编码规范、并发写锁、MCP 接入与 Obsidian 阅读库同步。","sourcePath":"demo/03-scenes/archive-index.md","updated":"2026-11-24T09:00:00+08:00","depth":0.32},{"id":"D-14","region":"海马","section":"场景","group":"日常知识沉淀","title":"Obsidian 三层阅读库按需同步","state":"事实 3","scene":"文档联动 · Obsidian","summary":"将 SQLite 在库记忆按状态渲染为 Markdown 索引，保留原资料层并在冲突时保护手工修改副本。","evidence":"已通过单元测试验证重拾、修订、归档、删除与冲突保留全链路。","sourcePath":"demo/03-scenes/obsidian-sync.md","updated":"2026-11-27T17:30:00+08:00","depth":0.58},{"id":"D-15","region":"海马","section":"场景","group":"会话续接与备份","title":"长任务断点保存与跨会话恢复","state":"事实 3","scene":"任务断点 · 续接场景","summary":"阶段性保存当前目标、已尝试方案、已得结论与待办清单，新开会话即可在 L0 零成本接续。","evidence":"基准场景验证：断点记录优先进入 L0，无需翻阅历史长对话。","sourcePath":"demo/03-scenes/checkpoint-resume.md","updated":"2026-11-26T20:15:00+08:00","depth":0.55},{"id":"D-16","region":"海马","section":"场景","group":"会话续接与备份","title":"一致性备份与跨机目录迁移","state":"事实 2","scene":"运维维护 · 数据安全","summary":"通过工作台创建 SQLite 一致性备份，还原前可预览影响条目数；整目录拷贝即可迁移至新设备。","evidence":"已验证备份创建、预览还原与跨盘符目录重定位流程。","sourcePath":"demo/03-scenes/backup-migration.md","updated":"2026-11-28T19:00:00+08:00","depth":0.48},{"id":"D-17","region":"胼胝体","section":"场景","group":"多 AI 协同场景","title":"网页端 AI 记忆包一键投喂","state":"事实 2","scene":"跨平台协作 · 记忆包","summary":"针对无本地 MCP 能力的网页端 AI，按预算生成精炼文本记忆包复制到剪贴板，复核结论后手动回流。","evidence":"已在多个主流网页端模型格式下验证同一条已确认决定的准确引用。","sourcePath":"demo/03-scenes/web-memory-packet.md","updated":"2026-11-29T09:40:00+08:00","depth":0.4},{"id":"D-18","region":"枕叶","section":"场景","group":"日常知识沉淀","title":"闲置记忆进入遗忘星空与重拾","state":"事实 3","scene":"生命周期 · 遗忘层","summary":"长期未命中的记忆经周维护移入独立遗忘表，不再干扰活跃检索；需要时在星空模糊搜索即可重拾。","evidence":"已验证移入、模糊召回、恢复定位与依据变更回流复核队列。","sourcePath":"demo/03-scenes/forgotten-reclaim.md","updated":"2026-11-29T11:50:00+08:00","depth":0.6},{"id":"D-19","region":"颞叶","section":"问题","group":"CSV 导出与编码规范","title":"Windows Excel 双击打开导出 CSV 中文乱码","state":"事实 3","scene":"已验证问题卡 · 数据导出","summary":"纯 UTF-8 无 BOM 文件在 Windows Excel 直接双击时按系统 ANSI 解码导致乱码，写入 UTF-8 with BOM 即可解决。","evidence":"实测验证：同一张含中文与符号的表格在加 BOM 前后双击对比，修改后字段显示完全正常。","sourcePath":"demo/04-problems/csv-utf8-bom.md","updated":"2026-11-18T14:00:00+08:00","depth":0.62},{"id":"D-20","region":"颞叶","section":"问题","group":"CSV 导出与编码规范","title":"字段含英文逗号与换行时的双引号转义","state":"事实 2","scene":"已验证问题卡 · 数据导出","summary":"手工拼接逗号分隔字符串会在内容包含逗号或换行时错列，应统一使用标准 csv.writer 并显式设置 newline=''。","evidence":"回归用例覆盖：含逗号、双引号与多行文本的导出文件可无损重新解析。","sourcePath":"demo/04-problems/csv-escaping.md","updated":"2026-11-19T16:40:00+08:00","depth":0.54},{"id":"D-21","region":"颞叶","section":"问题","group":"跨端部署与同步","title":"移动项目目录后 MCP 绝对路径失效","state":"事实 2","scene":"已验证问题卡 · 环境迁移","summary":"迁移文件夹或更换盘符后，宿主配置中的旧绝对路径无法启动 stdio 适配器，重新执行 config 命令更新即可。","evidence":"实测通过：在新目录运行 memory.py config 重新导出并替换配置后立即恢复。","sourcePath":"demo/04-problems/mcp-path-relocation.md","updated":"2026-11-25T10:30:00+08:00","depth":0.5},{"id":"D-22","region":"胼胝体","section":"问题","group":"跨端部署与同步","title":"离线期间客户端提议丢失风险排查","state":"事实 3","scene":"已验证问题卡 · 离线补送","summary":"本地服务未启动时，适配器自动将待提交事件持久化至本地补送队列，服务恢复后由后台轮询或 flush 补送。","evidence":"实测验证：停服提交 3 条事件，重启服务后全部按幂等键无重复入库。","sourcePath":"demo/04-problems/offline-replay.md","updated":"2026-11-26T15:20:00+08:00","depth":0.75},{"id":"D-23","region":"额叶","section":"问题","group":"接口鉴权与超时重试","title":"同名跨平台问题卡误命中排查","state":"事实 2 · 未验证 1","scene":"已验证问题卡 · 检索精度","summary":"当 Windows 与 Linux 存在相似故障标题时，应在结构化字段中补齐 environment 与 component 以避免错配。","evidence":"基准 20 题实测：带环境过滤条件的查询可准确区分不同平台方案。","sourcePath":"demo/04-problems/platform-disambiguation.md","updated":"2026-11-27T11:10:00+08:00","depth":0.8},{"id":"D-24","region":"枕叶","section":"问题","group":"接口鉴权与超时重试","title":"大列表筛选时界面卡顿与滚动丢帧","state":"事实 2","scene":"已验证问题卡 · 前端性能","summary":"活跃记忆超过 300 条时按脑区与主题分页聚合展示代表节点，并将筛选与翻页下沉至本机 SQLite 查询。","evidence":"100K 压测与分页回归通过：首屏仅渲染当前页节点，滚动与旋转保持流畅。","sourcePath":"demo/04-problems/large-graph-paging.md","updated":"2026-11-29T13:00:00+08:00","depth":0.7}],"edges":[{"from":"D-13","to":"D-07"},{"from":"D-13","to":"D-14"},{"from":"D-13","to":"D-19"},{"from":"D-13","to":"D-22"},{"from":"D-01","to":"D-02"},{"from":"D-01","to":"D-05"},{"from":"D-03","to":"D-07"},{"from":"D-03","to":"D-19"},{"from":"D-04","to":"D-03"},{"from":"D-05","to":"D-17"},{"from":"D-07","to":"D-08"},{"from":"D-07","to":"D-15"},{"from":"D-07","to":"D-23"},{"from":"D-08","to":"D-16"},{"from":"D-08","to":"D-22"},{"from":"D-09","to":"D-10"},{"from":"D-09","to":"D-21"},{"from":"D-10","to":"D-17"},{"from":"D-11","to":"D-12"},{"from":"D-11","to":"D-18"},{"from":"D-11","to":"D-24"},{"from":"D-14","to":"D-16"},{"from":"D-15","to":"D-18"},{"from":"D-19","to":"D-20"},{"from":"D-21","to":"D-22"},{"from":"D-23","to":"D-24"}],"groups":[{"title":"表述","items":[{"title":"行文与沟通规范","ids":["D-01","D-02","D-06"]},{"title":"知识入库约定","ids":["D-03","D-04"]},{"title":"跨 AI 交接口径","ids":["D-05"]}]},{"title":"技术点","items":[{"title":"分层检索与 SQLite","ids":["D-07","D-08"]},{"title":"协议与安全隔离","ids":["D-09","D-10"]},{"title":"界面与动效","ids":["D-11","D-12"]}]},{"title":"场景","items":[{"title":"日常知识沉淀","ids":["D-13","D-14","D-18"]},{"title":"会话续接与备份","ids":["D-15","D-16"]},{"title":"多 AI 协同场景","ids":["D-17"]}]},{"title":"问题","items":[{"title":"CSV 导出与编码规范","ids":["D-19","D-20"]},{"title":"跨端部署与同步","ids":["D-21","D-22"]},{"title":"接口鉴权与超时重试","ids":["D-23","D-24"]}]}],"moods":[],"logs":[{"at":"2026-11-29T13:36:40+08:00","text":"导入 24 篇脱敏示例记忆与索引"},{"at":"2026-11-29T13:36:40+08:00","text":"解析 26 条示例关联引用"}],"regions":[{"name":"额叶","color":"#80dce7"},{"name":"海马","color":"#ffbc80"},{"name":"杏仁核","color":"#ee8caa"},{"name":"颞叶","color":"#ad9af0"},{"name":"枕叶","color":"#85c89f"},{"name":"胼胝体","color":"#f2d47e"}],"depthAssessment":{"method":"根据记录标题、摘要与证据复杂度评估。简单索引或单一规则靠近表层，多条件判断、跨模块依赖与根因推理更深入。","range":[0,1]}};
+</script><script>
+/* Local, orthographic hologram. Coordinates are lateral (X), superior (Y), anterior (Z). */
+(() => {
+  'use strict';
+  const TAU = Math.PI * 2;
+  const PALETTE = {
+    '额叶': '#80dce7', '海马': '#ffbc80', '杏仁核': '#ee8caa',
+    '颞叶': '#ad9af0', '枕叶': '#85c89f', '胼胝体': '#f2d47e'
+  };
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  const mix = (a,b,t) => a + (b-a)*t;
+  const length = v => Math.hypot(...v);
+  const norm = v => v.map(x => x / length(v));
+  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const rgb = Object.fromEntries(Object.entries(PALETTE).map(([k,v]) => [k, [1,3,5].map(p => parseInt(v.slice(p,p+2),16))]));
+  const ink = (r,a) => 'rgba('+rgb[r].join(',')+','+clamp(a,0,1)+')';
+  const AXES = [[.07,.98,.24],[.82,.1,.60],[-.72,.13,.68],[.30,.58,.76],[-.37,.68,.64],[.05,-.38,.94]].map(norm);
+  const matrixProduct = (a,b) => a.map((row,i) => row.map((_,j) => row.reduce((sum,v,k) => sum+v*b[k][j],0)));
+  function rotation(axis,t) {
+    const [x,y,z]=axis, c=Math.cos(t), s=Math.sin(t), d=1-c;
+    return [[c+x*x*d,x*y*d-z*s,x*z*d+y*s],[y*x*d+z*s,c+y*y*d,y*z*d-x*s],[z*x*d-y*s,z*y*d+x*s,c+z*z*d]];
+  }
+  const initialPose = () => matrixProduct(rotation([1,0,0],.78),rotation([0,1,0],-.038));
+  function randomSource(seed) {
+    return () => { seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296; };
+  }
+  function surface(side,lat,lon) {
+    const up=Math.sin(lat), front=Math.cos(lat)*Math.sin(lon);
+    const outer=Math.cos(lat)*Math.cos(lon);
+    const folds=.038*Math.cos(17*lat+2.7*Math.sin(3*lon)+.8*Math.cos(4*lat+2*lon))
+      + .017*Math.sin(19*lon+3*Math.sin(4*lat)+1.4*Math.sin(4*lon-5*lat));
+    const temple=.055*Math.exp(-((up+.17+.22*front)**2)/.012)*outer;
+    const x=.013+.94*outer*(1+folds-temple);
+    return [side*x,.82*up*(1+folds)+.063*(1-front*front)+.075*front-.053*outer,
+      1.18*front*(1+folds)+.085*up];
+  }
+  // Nearby axons follow the same gyri. Mixing long and short waves prevents evenly spaced bands.
+  function folded(side,u,v) {
+    const envelope=Math.max(0,Math.cos(u)*Math.cos(v));
+    const bias=side*.21;
+    return [
+      clamp(u+envelope*(.11*Math.sin(5.2*v+2.3*u+bias)+.064*Math.cos(7.1*u-3.9*v)+.035*Math.sin(12*v-3*u)),-1.563,1.563),
+      clamp(v+envelope*(.17*Math.sin(4.4*u+3.1*v+bias)+.083*Math.sin(7.1*u-4.2*v)+.054*Math.cos(10*u+2*v)),-1.563,1.563)
+    ];
+  }
+  function corePoint(region,side,t,v) {
+    if(region==='海马') {
+      const arc=mix(-1.05,1.85,t);
+      return [side*(.41+.10*Math.cos(arc)+.055*Math.cos(v)), -.20+.15*Math.cos(arc)+.055*Math.sin(v),-.08+.48*Math.sin(arc)];
+    }
+    if(region==='杏仁核') {
+      const a=t*Math.PI;
+      return [side*(.45+.13*Math.sin(a)*Math.cos(v)),-.15+.105*Math.cos(a),.48+.14*Math.sin(a)*Math.sin(v)];
+    }
+    const a=mix(-.39,Math.PI+.23,t);
+    return [.076*Math.cos(v),.07+.23*Math.sin(a)+.049*Math.sin(v),.51*Math.cos(a)];
+  }
+  // Warm and violet shell fibers show hemispheres. Region colors remain on the actual memory nodes.
+  const tissueColors = [
+    ['#b96616','#df952f','#ffba55','#ffd99b'],
+    ['#652aa8','#983dd4','#c363fc','#eda1ff'],
+    ['#287e9c','#45aebe','#89e4f1','#c6faff']
+  ];
+  function geometry() {
+    const rng=randomSource(725193),paths=[],dust=[];
+    for(const side of [-1,1]) {
+      const hemisphere=side<0?0:1;
+      const tissue=(u,v) => surface(side,...folded(side,u,v));
+      const sample=(lo,hi)=>mix(lo,hi,rng());
+      function filament(points,family,tone,alpha,weight) {
+        paths.push({points,mid:points[points.length>>1],family,tone,alpha,weight});
+        for(let j=1;j<points.length;j++) {
+          if(rng()<.079) {
+            const f=rng(),a=points[j-1],b=points[j];
+            dust.push({p:a.map((n,k)=>mix(n,b[k],f)),family,tone:rng()<.28?3:tone,
+              alpha:sample(.33,.96),size:rng()<.055?sample(1,1.5):sample(.34,.8)});
+          }
+        }
+      }
+      // Long, meandering bundles branch and rejoin like loose strands of spun glass.
+      for(let i=0;i<118;i++) {
+        const u=sample(-1.45,1.32),v=sample(-1.54,.95),endV=Math.min(1.567,v+sample(.45,2.05));
+        const rise=sample(-.45,.45),phase=rng()*TAU,bend=sample(.08,.23);
+        const count=3+Math.floor(rng()*4);
+        for(let k=0;k<count;k++) {
+          const spread=sample(-1,1), offset=sample(-.025,.025), curl=sample(-.14,.14),wobble=rng()*TAU;
+          const points=[];
+          for(let j=0;j<=32;j++) {
+            const t=j/32, swing=Math.sin(Math.PI*t);
+            const lat=u+rise*t+bend*swing*Math.sin(3*t+phase)+offset+spread*.069*swing
+              +.016*Math.sin(t*13+wobble)*swing+.005*Math.sin(t*29+phase);
+            const lon=mix(v,endV,t)+curl*swing;
+            points.push(tissue(lat,lon));
+          }
+          filament(points,hemisphere,rng()<.18?3:rng()<.50?2:1,
+            k===0?sample(.49,.82):sample(.21,.59),k===0?.65:sample(.28,.57));
+        }
+      }
+      // A lattice of irregularly distributed fiber junctions creates local fans and tiny knot lights.
+      const hubs=[];
+      for(let i=0;i<7;i++)for(let j=0;j<8;j++){
+        hubs.push([mix(-1.37,1.37,(i+rng()*.85)/7),mix(-1.51,1.52,(j+rng()*.9)/8)]);
+      }
+      for(const center of hubs){
+        const nearby=hubs.filter(h=>h!==center).sort((a,b)=>
+          Math.hypot(a[0]-center[0],a[1]-center[1])-Math.hypot(b[0]-center[0],b[1]-center[1]));
+        for(let branch=0;branch<6;branch++){
+          const dest=nearby[Math.floor(sample(0,branch===0?24:12))];
+          const du=dest[0]-center[0],dv=dest[1]-center[1],bend=sample(-.27,.27),phase=rng()*TAU;
+          const family=rng()<.18?2:hemisphere;
+          for(let k=0;k<(branch===0?4:2);k++) {
+            const points=[],splay=bend+sample(-.16,.16);
+            for(let j=0;j<=18;j++){
+              const t=j/18,w=Math.sin(Math.PI*t);
+              const fan=splay*w+.04*Math.sin(7*t+phase)*w;
+              points.push(tissue(center[0]+t*du+fan*dv,center[1]+t*dv-fan*du));
+            }
+            filament(points,family,rng()<.13?3:1,sample(.24,.64),sample(.28,.55));
+          }
+        }
+      }
+      // At the inner wall the fibers turn before reaching the sagittal sulcus.
+      // Let thin, irregular strands overlap at different depths so the seam has volume.
+      for(let i=0;i<108;i++) {
+        const lat=sample(-1.42,1.40), sign=rng()<.53?1:-1;
+        const long=sign*sample(.59,1.33), endLat=clamp(lat+sample(-.38,.38),-1.49,1.49);
+        const lead=tissue(lat,long);
+        const across=tissue(endLat,sign*sample(.95,1.52));
+        across[0]=-across[0]*sample(.38,.87);
+        const phase=rng()*TAU, arch=sample(-.12,.10), twist=sample(-.16,.16);
+        const filamentCount=2+Math.floor(rng()*4);
+        for(let j=0;j<filamentCount;j++){
+          const points=[],shift=sample(-.03,.03);
+          for(let k=0;k<=22;k++){
+            const t=k/22,w=Math.sin(Math.PI*t);
+            points.push([
+              mix(lead[0],across[0],t)+.013*w*Math.sin(10*t+phase),
+              mix(lead[1],across[1],t)+(arch+shift)*w+.018*w*Math.sin(8*t+phase),
+              mix(lead[2],across[2],t)+(twist+2*shift)*w
+            ]);
+          }
+          filament(points,i%4===0?2:hemisphere,j===0?2:1,sample(.15,.39),sample(.26,.48));
+        }
+      }
+      // Fine-grained skin picks up light unevenly along the ridges, with open space between folds.
+      for(let i=0;i<2900;i++) {
+        const lat=Math.asin(sample(-1,1)),lon=sample(-1.565,1.565);
+        dust.push({p:tissue(lat,lon),family:hemisphere,tone:rng()<.35?3:1,
+          alpha:sample(.29,.86),size:sample(.50,1.36)});
+      }
+    }
+    return {paths,dust};
+  }
+  function stableHash(text) {
+    let n=0;for(const c of String(text)) n=(Math.imul(n,31)+c.charCodeAt(0))>>>0;return n;
+  }
+  // Sample across each lobe's angular territory and move along the inward ray.
+  // The assessment controls radius continuously; candidate selection only chooses direction.
+  const territories = {
+    '额叶': [[-.20, .99], [.03, 1.55]],
+    '颞叶': [[-.99, .67], [-1.52, 1.44]],
+    '枕叶': [[-.85, .95], [-1.55, -.38]],
+    '海马': [[-.94, .48], [-1.30, 1.30]],
+    '杏仁核': [[-.91, .45], [.15, 1.48]],
+    '胼胝体': [[-.42, .93], [-1.54, 1.54]]
+  };
+  function positionLibrary(records) {
+    const placed = [], result = new Map(), camera = initialPose();
+    const stableOrder = [...records].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+    for (const record of stableOrder) {
+      const rng = randomSource(stableHash(record.id));
+      const depth = Number.isFinite(record.depth) ? clamp(record.depth,0,1) : .5;
+      const band = territories[record.region];
+      if (!band) continue;
+      let best, bestScore = -1;
+      for (let sample=0; sample<64; sample++) {
+        const side = rng()<.5 ? -1 : 1;
+        const latitude = Math.asin(mix(band[0][0],band[0][1],rng()));
+        const longitude = mix(band[1][0],band[1][1],rng());
+        const outer = surface(side,latitude,longitude);
+        const core = ['海马','杏仁核','胼胝体'].includes(record.region)
+          ? corePoint(record.region,side,rng(),rng()*TAU)
+          : [side*.055,.025,0];
+        const p = outer.map((value,k)=>mix(value,core[k],depth*.88));
+        const x = dot(camera[0],p), y = dot(camera[1],p);
+        let clearance = Infinity;
+        for (const other of placed) {
+          const dx=p[0]-other.p[0], dy=p[1]-other.p[1], dz=p[2]-other.p[2];
+          const spatial = dx*dx+dy*dy+dz*dz;
+          const projected = (x-other.x)**2+(y-other.y)**2;
+          const score = Math.min(.80*projected+.20*spatial,2.0*projected+.0002)
+            *(record.group===other.group?.28:1);
+          clearance = Math.min(clearance,score);
+          if (clearance<=bestScore) break;
+        }
+        if (clearance>bestScore) {
+          best={p,x,y,group:record.group}; bestScore=clearance;
+        }
+      }
+      placed.push(best);
+      result.set(record.id,best.p);
+    }
+    return result;
+  }
+  function orbitGeometry() {
+    return AXES.map((axis,k)=>{
+      const u=norm(cross([0,1,0],axis)),v=cross(axis,u),r=1.27+k*.025;
+      const pts=[];
+      for(let j=0;j<=144;j++){
+        const t=j*TAU/144;
+        pts.push(u.map((x,i)=>r*(x*Math.cos(t)+v[i]*Math.sin(t))));
+      }
+      return pts;
+    });
+  }
+
+  window.createBrainScene=function(canvas,callbacks={}) {
+    const ctx=canvas.getContext('2d');
+    const {paths,dust}=geometry(), orbits=orbitGeometry();
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced=()=>motion.matches;
+    let pose=initialPose(),state={spinning:false,archive:false},nodes=[],edges=[],highlights=new Set();
+    let width=0,height=0,unit=1,cx=0,cy=0,dpr=1,dirty=true,frame=0,last=0,time=0,hoverAxis=-1,hoverNode=null,drag=null;
+    let magnification=1;
+    let playing=true;
+    let hitNodes=[],hitRings=[];
+    let positions=positionLibrary(window.wikiSnapshot.nodes);
+    const rng=randomSource(1234);
+    const rain=Array.from({length:34},()=>({x:rng(),y:rng(),speed:mix(.022,.07,rng()),size:mix(7,60,rng()),bend:rng()<.27}));
+    const cortexLayer=document.createElement("canvas"), cortexContext=cortexLayer.getContext("2d");
+    const bloom=document.createElement('canvas'), bloomContext=bloom.getContext('2d'); let cortexDirty=true;
+    const projector = p => [cx+dot(pose[0],p)*unit,cy-dot(pose[1],p)*unit,dot(pose[2],p)];
+    const galaxyHome = () => [[1,0,0],[0,1,0],[0,0,1]];
+    let galaxyPose=galaxyHome(),galaxy=null;
+    function applyRotation(axis,angle) {
+      if(state.archive){
+        galaxyPose=matrixProduct(rotation(axis,angle),galaxyPose);
+        dirty=true;return;
+      }
+      pose=matrixProduct(rotation(axis,angle),pose);dirty=true;cortexDirty=true;
+    }
+    function makeGalaxy(){
+      const random=randomSource(0x82174c9d);
+      const clouds=[
+        {center:[-.79,-.43,-.16],tone:[65,140,173]},
+        {center:[-.35,-.27,.25],tone:[110,113,199]},
+        {center:[.06,.17,.02],tone:[111,78,156]},
+        {center:[.48,.29,-.27],tone:[156,101,151]},
+        {center:[.78,.51,.18],tone:[183,147,111]}
+      ];
+      // An oblique, broken dust lane. Each knot shares its volume with the real memory stars.
+      function cloudPoint(center,randomness){
+        const angle=randomness()*TAU;
+        const radius=Math.sqrt(randomness());
+        const strand=(randomness()+randomness()-1)*.37;
+        return [center[0]+strand+.25*radius*Math.cos(angle),
+                center[1]+strand*.46+.23*radius*Math.sin(angle),
+                center[2]+(randomness()+randomness()-1)*.55];
+      }
+      function gasSprite(tone){
+        const tile=document.createElement('canvas');
+        tile.width=tile.height=96;
+        const g=tile.getContext('2d'),light=g.createRadialGradient(48,48,0,48,48,48);
+        for(const [at,alpha] of [[0,.57],[.22,.46],[.53,.19],[.83,.028],[1,0]]){
+          light.addColorStop(at,'rgba('+tone+','+alpha+')');
+        }
+        g.fillStyle=light;g.fillRect(0,0,96,96);return tile;
+      }
+      const veils=[],dust=[],sky=[];
+      for(const cloud of clouds){
+        const sprite=gasSprite(cloud.tone);
+        for(let i=0;i<42;i++){
+          veils.push({p:cloudPoint(cloud.center,random),r:.07+random()*.28,
+            opacity:.023+random()*.075,sprite});
+        }
+        // Vary density along strands to leave clear pockets between clusters.
+        for(let i=0;i<245;i++){
+          const p=cloudPoint(cloud.center,random);
+          dust.push({p,r:.25+random()**3*.8,opacity:.11+random()*.40,
+            color:'rgb('+cloud.tone.map(v=>Math.min(255,v+50))+')',phase:random()*TAU});
+        }
+        // Sparse grains trace curved filaments inside the haze, below a memory star's intensity.
+        const mist='rgb('+cloud.tone.map(v=>Math.min(255,v+66))+')';
+        for(let strand=0;strand<5;strand++){
+          const phase=random()*TAU,lift=(random()-.5)*.18,turn=2.4+random()*2.7;
+          for(let i=0;i<56;i++){
+            const t=random(),scatter=(random()+random()-1)*.04;
+            const p=[cloud.center[0]+(t-.5)*.69,
+              cloud.center[1]+(t-.5)*.19+Math.sin(t*turn+phase)*.13+lift+scatter,
+              cloud.center[2]+Math.cos(t*turn+phase)*.19+scatter];
+            dust.push({p,r:.35+random()*.44,opacity:.16+random()*.36,color:mist,phase:phase+t});
+          }
+        }
+      }
+      for(let i=0;i<340;i++){
+        sky.push({x:random(),y:random(),r:.44+random()**3*.71,opacity:.14+random()*.32});
+      }
+      const points=new Map(),counts=clouds.map(()=>0);
+      function locate(id){
+        if(points.has(id))return points.get(id);
+        const seed=stableHash(id+'|star');
+        const k=seed%clouds.length,index=++counts[k];
+        const random=randomSource(seed);
+        // Low-discrepancy samples give neighboring stars room in all three dimensions.
+        const angle=TAU*((index*.61803398875+k*.21)%1);
+        const radius=.11+.35*Math.sqrt((index*.754877666+random()*.13)%1);
+        const offset=Math.cos(angle)*radius;
+        const c=clouds[k].center;
+        const p=[c[0]+offset,c[1]+Math.sin(angle)*radius*.83+offset*.32,
+          c[2]+(((index*.56984029+random()*.08)%1)-.5)*.79];
+        points.set(id,p);return p;
+      }
+      window.wikiSnapshot.nodes.map(n=>n.id).sort().forEach(locate);
+      return {veils,dust,sky,locate};
+    }
+    function drawGalaxy(){
+      if(!galaxy)galaxy=makeGalaxy();
+      const scale=Math.min(width*.37,height*.44),vertical=Math.min(1.52,height/width+.45);
+      const centerY=height*.49;
+      function project(p){
+        const z=dot(galaxyPose[2],p),perspective=3.9/(3.9-z*.36);
+        return [cx+dot(galaxyPose[0],p)*scale*perspective,
+          centerY-dot(galaxyPose[1],p)*scale*vertical*perspective,z];
+      }
+      ctx.save();
+      ctx.fillStyle='#bad8eb';
+      for(const star of galaxy.sky){
+        ctx.globalAlpha=star.opacity;
+        ctx.fillRect(star.x*width,star.y*height,star.r,star.r);
+      }
+      ctx.globalCompositeOperation='screen';
+      for(const cloud of galaxy.veils){
+        const [x,y,z]=project(cloud.p),r=cloud.r*scale;
+        ctx.globalAlpha=cloud.opacity*(1+z*.12);
+        ctx.drawImage(cloud.sprite,x-r,y-r*.85,r*2,r*1.70);
+      }
+      for(const grain of galaxy.dust){
+        const [x,y,z]=project(grain.p);
+        ctx.fillStyle=grain.color;
+        ctx.globalAlpha=grain.opacity*(.87+.13*Math.sin(time*.42+grain.phase))*(1+z*.10);
+        ctx.fillRect(x,y,grain.r,grain.r);
+      }
+      ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+      hitNodes=[];hitRings=[];
+      const stars=nodes.map(n=>({n,q:project(galaxy.locate(n.id))})).sort((a,b)=>a.q[2]-b.q[2]);
+      for(const {n,q:[x,y,z]} of stars){
+        const selected=n.id===state.selected,lit=selected||n.id===hoverNode;
+        const magnitude=.84+.34*((stableHash(n.id+'|light')%157)/156);
+        const core=clamp(scale*.015,2.0,3.6)*magnitude*(1+z*.14)*(lit?1.28:1);
+        const halo=core*(lit?7.6:5.1);
+        const light=ctx.createRadialGradient(x,y,0,x,y,halo);
+        light.addColorStop(0,'#fffffe');light.addColorStop(.12,'#fcf7ff');
+        light.addColorStop(.23,ink(n.region,.82));light.addColorStop(.45,ink(n.region,.19));
+        light.addColorStop(.76,ink(n.region,.045));
+        light.addColorStop(1,ink(n.region,0));
+        ctx.fillStyle=light;ctx.fillRect(x-halo,y-halo,halo*2,halo*2);
+        // A tiny diffraction cross distinguishes a retrievable memory from interstellar dust.
+        const arm=core*(lit?3.45:2.38);
+        ctx.beginPath();ctx.moveTo(x-arm,y);ctx.lineTo(x-core*.28,y-core*.28);
+        ctx.lineTo(x,y-arm*1.26);ctx.lineTo(x+core*.28,y-core*.28);ctx.lineTo(x+arm,y);
+        ctx.lineTo(x+core*.28,y+core*.28);ctx.lineTo(x,y+arm*1.26);
+        ctx.lineTo(x-core*.28,y+core*.28);ctx.closePath();ctx.fillStyle='rgba(255,251,249,.86)';ctx.fill();
+        if(lit){
+          ctx.strokeStyle=ink(n.region,.88);ctx.lineWidth=1;
+          for(let j=0;j<4;j++){
+            ctx.beginPath();ctx.arc(x,y,core*4.20,j*TAU/4+.16,(j+1)*TAU/4-.16);ctx.stroke();
+          }
+        }
+        hitNodes.push({id:n.id,x,y,hitRadius:Math.max(10,core*3.1)});
+      }
+      ctx.restore();
+    }
+    function drawBackdrop(ctx){
+      // Slow luminous traces sit behind the orbital controls.
+      for (const line of rain) {
+        const x = line.x * width;
+        const length = (line.bend ? .38 : .19) * unit + line.size;
+        const y = (line.y + time * line.speed * .62) % 1 * (height + length) - 1;
+        const gradient = ctx.createLinearGradient(x,y-length,x,y);
+        gradient.addColorStop(0,'rgba(44,136,168,0)');
+        gradient.addColorStop(.79,'rgba(64,145,180,.13)');
+        gradient.addColorStop(.96,'rgba(119,200,215,.28)');
+        gradient.addColorStop(1,'rgba(109,197,212,0)');
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = .75;
+        ctx.beginPath();
+        ctx.moveTo(x, y-length);
+        if (line.bend) {
+          ctx.lineTo(x,y-14);
+          ctx.lineTo(x+4,y-10);
+          ctx.lineTo(x+4,y);
+        } else ctx.lineTo(x,y);
+        ctx.stroke();
+      }
+    }
+    function drawBase(ctx){
+      // The two optics and their bloom are stationary. Repaint only at a new resolution.
+      const signature = [canvas.width, canvas.height, unit, cy, dpr].join('/');
+      if (drawBase.signature !== signature) {
+        const layer = document.createElement('canvas');
+        layer.width = canvas.width;
+        layer.height = canvas.height;
+        const g = layer.getContext('2d');
+        g.scale(dpr,dpr);
+        g.translate(cx,0);
+        const baseY = Math.min(height-unit*.50, cy+unit*1.40);
+        const r = unit*.99;
+        const ry = r*.255;
+        const s = Math.max(.65,unit/210);
+
+        function ellipse(y,rx,verticalRadius,color,weight,start=0,end=TAU){
+          g.beginPath();
+          g.ellipse(0,y,rx,verticalRadius,0,start,end);
+          g.strokeStyle=color;
+          g.lineWidth=weight*s;
+          g.stroke();
+        }
+        function haze(y,rx,radiusY,stops){
+          g.save();
+          g.translate(0,y);
+          g.scale(rx,radiusY);
+          const gradient=g.createRadialGradient(0,0,0,0,0,1);
+          for(const [at,color] of stops) gradient.addColorStop(at,color);
+          g.fillStyle=gradient;
+          g.fillRect(-1,-1,2,2);
+          g.restore();
+        }
+        function luminousRing(y,rx,radiusY,power){
+          for (const [weight,alpha] of [[22,.055],[11,.095],[5,.27],[2,.78]]) {
+            ellipse(y,rx,radiusY,'rgba(33,195,255,'+(alpha*power)+')',weight);
+          }
+          ellipse(y,rx,radiusY,'rgba(192,252,255,'+(.92*power)+')',1.2);
+        }
+        function shaft(from,to) {
+          const span=to-from;
+          if (span<=0) return;
+          g.save();
+          const column=g.createLinearGradient(0,from,0,to);
+          for(const [at,alpha] of [[0,.78],[.08,1],[.88,1],[1,.79]]) {
+            column.addColorStop(at,'rgba(212,250,255,'+alpha+')');
+          }
+          const spread = 1.9*unit/190;
+          g.shadowColor='#19ceff';
+          g.shadowBlur=12*s;
+          g.fillStyle=column;
+          g.fillRect(-spread*.50,from,spread,span);
+          g.shadowBlur=0;
+          const sleeve = g.createLinearGradient(-18*s,0,18*s,0);
+          for(const [at,alpha] of [[0,0],[.27,.045],[.42,.27],[.49,.73],[.5,.93],[.51,.73],[.58,.27],[.73,.045],[1,0]]) {
+            sleeve.addColorStop(at,'rgba(61,221,255,'+alpha+')');
+          }
+          g.fillStyle=sleeve;
+          g.fillRect(-18*s,from,36*s,span);
+          g.restore();
+        }
+
+        // Transparent optical field. The bright rim sits in front of a thin lower light sheet.
+        const radial = Math.min(width*.398, unit*1.24);
+        const vertical = radial*.315;
+        const depth = radial*.047;
+        drawBase.plane = {radial, vertical, baseY, s};
+        g.globalCompositeOperation='lighter';
+        haze(baseY+depth,radial*1.30,vertical*1.65,[
+          [0,'rgba(13,143,255,.31)'],[.58,'rgba(0,119,239,.23)'],
+          [.81,'rgba(0,126,239,.14)'],[1,'rgba(0,139,244,0)']
+        ]);
+        // These field lines have their own air gap beyond the ring of emitters.
+        for(const [scale,alpha] of [[1.075,.55],[1.16,.39],[1.235,.26]]) {
+          ellipse(baseY+depth*.35,radial*scale,vertical*scale,'rgba(100,207,247,'+alpha+')',.85);
+        }
+        haze(baseY,radial,vertical,[
+          [0,'rgba(49,203,253,.72)'],[.16,'rgba(8,142,221,.56)'],
+          [.60,'rgba(4,105,193,.47)'],[.87,'rgba(4,149,228,.44)'],
+          [.955,'rgba(14,183,243,.50)'],[.994,'rgba(24,200,255,.26)'],[1,'rgba(24,200,255,0)']
+        ]);
+        const rimStops=[[12,.065],[5,.22],[2,.85],[.8,1]];
+        for(const [weight,alpha] of rimStops){
+          ellipse(baseY+depth,radial,vertical,'rgba(52,200,255,'+alpha+')',weight,0,Math.PI);
+        }
+        luminousRing(baseY,radial,vertical,1);
+        ellipse(baseY+depth*.55,radial*.999,vertical,'rgba(59,195,248,.48)',.95,0,Math.PI);
+        ellipse(baseY,radial*.981,vertical*.981,'rgba(188,249,255,.78)',.85);
+        for(const [scale,alpha] of [[.77,.8],[.743,.56],[.48,.64],[.42,.8]]){
+          ellipse(baseY,radial*scale,vertical*scale,'rgba(121,228,255,'+alpha+')',1);
+        }
+        luminousRing(baseY,radial*.246,vertical*.246,.78);
+        haze(baseY,radial*.42,vertical*.65,[
+          [0,'rgba(182,249,255,.8)'],[.22,'rgba(86,226,255,.35)'],
+          [.62,'rgba(19,169,248,.16)'],[1,'rgba(19,169,248,0)']
+        ]);
+
+        // A suspended lens at the upper limit of the chamber echoes the lower disc.
+        const topR=r*.74,topRy=ry*.30,topY=topRy+6*s;
+        haze(topY,topR*1.3,topRy*1.2,[[0,'rgba(39,200,247,.24)'],[.55,'rgba(12,144,190,.12)'],[1,'rgba(12,144,190,0)']]);
+        luminousRing(topY,topR,topRy,.42);
+        ellipse(topY,topR*.94,topRy*.93,'rgba(122,222,241,.45)',.7);
+        for(let i=0;i<60;i++){
+          const a=TAU*i/60;
+          g.beginPath();g.arc(topR*.98*Math.cos(a),topY+topRy*.98*Math.sin(a),.85*s,0,TAU);
+          g.fillStyle='rgba(142,240,255,.7)';g.fill();
+        }
+        const upperTip=cy-unit*.91,lowerTip=cy+unit*.9;
+        shaft(topY,Math.max(topY+1,upperTip));
+        shaft(Math.min(baseY-1,lowerTip),baseY);
+        for(const y of [upperTip,lowerTip,baseY]){
+          haze(y,unit*.12,unit*.13,[[0,'rgba(189,245,255,.78)'],[.18,'rgba(65,209,255,.36)'],[.53,'rgba(27,167,234,.10)'],[1,'rgba(27,167,234,0)']]);
+        }
+        drawBase.image=layer;
+        drawBase.signature=signature;
+      }
+      ctx.drawImage(drawBase.image,0,0,width,height);
+      const {radial,vertical,baseY,s}=drawBase.plane;
+      ctx.save();
+      ctx.translate(cx,baseY);
+      ctx.globalCompositeOperation='lighter';
+      // Small lamps sweep along the inside of the rim. Stronger grains travel through the same lattice.
+      const lamps=112;
+      for(let i=0;i<lamps;i++){
+        const theta=TAU*i/lamps+time*.045;
+        const crest=(.5+.5*Math.cos(theta*6-time*1.45))**8;
+        const x=radial*.925*Math.cos(theta), y=vertical*.925*Math.sin(theta);
+        const size=(.80+.83*crest)*s;
+        ctx.beginPath();ctx.arc(x,y,size,0,TAU);
+        ctx.fillStyle='rgba(166,245,255,'+(.57+.38*crest)+')';ctx.fill();
+        if(crest>.5){
+          const glow=ctx.createRadialGradient(x,y,0,x,y,size*4.5);
+          glow.addColorStop(0,'rgba(152,247,255,.62)');
+          glow.addColorStop(.3,'rgba(70,212,255,.34)');
+          glow.addColorStop(1,'rgba(28,182,255,0)');
+          ctx.fillStyle=glow;ctx.fillRect(x-size*4.5,y-size*4.5,size*9,size*9);
+        }
+      }
+      ctx.restore();
+    }
+    // Each strand carries one traveling bend and a quicker current. Precompute the
+    // transverse direction and spatial phase once, independently of the camera.
+    const waveSeed = randomSource(76851);
+    const strands = paths.map(path => {
+      const waveNumber = TAU*(.75+waveSeed()*1.35), count=path.points.length;
+      const spatial = new Float32Array(count*5);
+      const projected = new Float32Array(count*4);
+      for(let j=0;j<count;j++) {
+        const point=path.points[j], t=j/(count-1);
+        const prev=path.points[Math.max(0,j-1)], next=path.points[Math.min(count-1,j+1)];
+        const tangent=next.map((v,k)=>v-prev[k]);
+        const transverse=cross(tangent,point);
+        const envelope=.019*Math.sin(Math.PI*t)/(length(transverse)||1);
+        const offset=j*5;
+        for(let k=0;k<3;k++) spatial[offset+k]=transverse[k]*envelope;
+        spatial[offset+3]=Math.sin(t*waveNumber);
+        spatial[offset+4]=Math.cos(t*waveNumber);
+      }
+      return {path, spatial, projected, phase:TAU*waveSeed(), speed:1.2+waveSeed()*1.2,
+        travel:waveSeed(), rate:(.14+.13*waveSeed())*(waveSeed()<.35?-1:1), bucket:0};
+    });
+    const grainLayer=document.createElement('canvas'), grains=grainLayer.getContext('2d');
+    let opticalStyles=new Map(), sampledTime=-1;
+    function projectStrands() {
+      const ax=pose[0],ay=pose[1],az=pose[2];
+      opticalStyles.clear();
+      for(const strand of strands) {
+        const {path,spatial,projected}=strand;
+        const z=dot(az,path.mid);
+        const depth=clamp(.59+.34*z,.18,1)*clamp(.62+.55*Math.abs(z),.60,1.22);
+        const opacity=Math.max(1,Math.round(path.alpha*depth*14));
+        const band=path.weight>.55?2:path.weight>.39?1:0;
+        strand.bucket=((path.family*4+path.tone)*16+opacity)*3+band;
+        if(!opticalStyles.has(strand.bucket)) opticalStyles.set(strand.bucket,{
+          color:tissueColors[path.family][path.tone],
+          light:tissueColors[path.family][Math.min(3,path.tone+1)],
+          opacity:opacity/14,width:[.32,.48,.70][band]
+        });
+        for(let j=0;j<path.points.length;j++){
+          const p=path.points[j], w=j*5, v=j*4;
+          projected[v]=cx+dot(ax,p)*unit;
+          projected[v+1]=cy-dot(ay,p)*unit;
+          projected[v+2]=unit*(ax[0]*spatial[w]+ax[1]*spatial[w+1]+ax[2]*spatial[w+2]);
+          projected[v+3]=-unit*(ay[0]*spatial[w]+ay[1]*spatial[w+1]+ay[2]*spatial[w+2]);
+        }
+      }
+      grains.clearRect(0,0,width,height);
+      grains.globalCompositeOperation='lighter';
+      const zoom=clamp(unit/205,.69,1.6), gain=state.archive?.36:1;
+      for(const grain of dust){
+        const p=grain.p, strength=clamp(.58+.43*dot(az,p),.16,1);
+        grains.globalAlpha=grain.alpha*strength*gain;
+        grains.fillStyle=tissueColors[grain.family][grain.tone];
+        const size=grain.size*zoom;
+        grains.fillRect(cx+dot(ax,p)*unit,cy-dot(ay,p)*unit,size,size);
+      }
+    }
+    function drawCortex(ctx) {
+      const zoom=clamp(unit/205,.69,1.6), gain=state.archive?.36:1;
+      ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.globalCompositeOperation='lighter';
+      const buckets=new Map();
+      for(const key of opticalStyles.keys()) buckets.set(key,{line:new Path2D(),current:new Path2D()});
+      for(const strand of strands) {
+        const {projected,spatial,path}=strand;
+        const {line,current}=buckets.get(strand.bucket);
+        const clock=time*strand.speed+strand.phase;
+        const cos=Math.cos(clock),sin=Math.sin(clock);
+        const end=path.points.length-1;
+        const currentStart=(((strand.travel+time*strand.rate)%1+1)%1*1.21-.21)*end;
+        const currentEnd=currentStart+.21*end;
+        let prevX=0,prevY=0;
+        for(let j=0;j<=end;j++) {
+          const v=j*4, w=j*5;
+          const displacement=spatial[w+3]*cos-spatial[w+4]*sin;
+          const x=projected[v]+projected[v+2]*displacement;
+          const y=projected[v+1]+projected[v+3]*displacement;
+          if(j===0) line.moveTo(x,y); else line.lineTo(x,y);
+          if(j>0 && j>currentStart && j-1<currentEnd) {
+            if(j-1<=currentStart || j===1) {
+              const start=clamp(currentStart-(j-1),0,1);
+              current.moveTo(mix(prevX,x,start),mix(prevY,y,start));
+            }
+            const stop=Math.min(1,currentEnd-(j-1));
+            current.lineTo(mix(prevX,x,stop),mix(prevY,y,stop));
+          }
+          prevX=x;prevY=y;
+        }
+      }
+      for(const [key,layer] of buckets){
+        const style=opticalStyles.get(key);
+        ctx.strokeStyle=style.color;ctx.globalAlpha=style.opacity*gain*.87;
+        ctx.lineWidth=style.width*zoom;ctx.stroke(layer.line);
+        ctx.strokeStyle=style.light;ctx.globalAlpha=style.opacity*gain*1.30;
+        ctx.lineWidth=style.width*zoom*1.15;ctx.stroke(layer.current);
+      }
+      ctx.globalAlpha=1;ctx.drawImage(grainLayer,0,0,width,height);
+      ctx.restore();
+    }
+    function drawRings(ctx){
+      hitRings=[];
+      orbits.forEach((orbit,k)=>{
+        const orbitScale=k===0?1.14:1;
+        const projected=orbit.map(([x,y,z])=>[cx+x*unit*orbitScale,cy-y*unit*orbitScale,z]);
+        const lit=hoverAxis===k || drag?.axis===k;
+        const colors=lit?'198,246,255':k===0?'219,180,115':'107,184,210';
+        for(const front of [false,true]) {
+          let pen=false;ctx.beginPath();
+          for(const [x,y,z] of projected) {
+            if((z>=0)!==front){pen=false;continue;}
+            if(pen)ctx.lineTo(x,y);else ctx.moveTo(x,y);pen=true;
+          }
+          const opacity=lit?.86:(front?.36:.14)*(k===0?1.17:1);
+          ctx.strokeStyle='rgba('+colors+','+opacity+')';ctx.lineWidth=lit?1.4:k===0?.95:.78;ctx.stroke();
+        }
+        const handleIndex=[4,57,129,64,36,11][k];
+        const [x,y]=projected[handleIndex];
+        ctx.beginPath();ctx.arc(x,y,lit?4.3:2.8,0,TAU);ctx.fillStyle=lit?'#b9f4ff':'#6196a6';ctx.fill();
+        if(lit){ctx.fillStyle='#cbf4ff';ctx.font='11px Consolas,monospace';ctx.fillText('AX '+(k+1),x+8,y-7);}
+        hitRings.push({axis:k,points:projected,handle:[x,y]});
+      });
+    }
+    function pointOnEdge(a,b,bend,t){
+      const s=1-t;
+      return [a[0]*s*s+2*s*t*bend[0]+b[0]*t*t,a[1]*s*s+2*s*t*bend[1]+b[1]*t*t];
+    }
+    function drawNetwork(ctx) {
+      const screen = new Map(nodes.map(node => [node.id, projector(positions.get(node.id))]));
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+      for (const edge of edges) {
+        const a = screen.get(edge.from), b = screen.get(edge.to);
+        if (!a || !b) continue;
+        const active = highlights.has(edge.from) && highlights.has(edge.to);
+        const exposure = highlights.size ? (active ? 1 : .09) : .52;
+        const dx = b[0]-a[0], dy = b[1]-a[1];
+        const bend = [(a[0]+b[0])/2-dy*edge.sign*.17, (a[1]+b[1])/2+dx*edge.sign*.17];
+        ctx.beginPath();
+        ctx.moveTo(a[0],a[1]); ctx.quadraticCurveTo(...bend,b[0],b[1]);
+        ctx.strokeStyle = 'rgba(86,201,247,' + exposure*.68 + ')';
+        ctx.lineWidth = active ? 1.05 : .7;
+        ctx.stroke();
+
+        // A traveling pulse has a white-blue head and a tapered, continuous afterglow.
+        const progress = (time*.22+edge.phase)%1;
+        let head = pointOnEdge(a,b,bend,progress);
+        const energy = exposure*Math.min(1,progress*18,(1-progress)*18);
+        for (let k=0;k<8;k++) {
+          const tail = pointOnEdge(a,b,bend,Math.max(0,progress-(k+1)*.009));
+          ctx.beginPath(); ctx.moveTo(...head); ctx.lineTo(...tail);
+          ctx.strokeStyle = 'rgba(128,229,255,' + energy*(1-k/8) + ')';
+          ctx.lineWidth = (active ? 2.0 : 1.4)*(1-k/10);
+          ctx.stroke(); head = tail;
+        }
+      }
+      hitNodes = [];
+      // Bound each halo by local screen-space clearance as the user rotates the view.
+      ctx.globalCompositeOperation = 'source-over';
+      const clearance = new Map(nodes.map(n=>[n.id,Infinity]));
+      for (let i=0;i<nodes.length;i++) {
+        const a=nodes[i],pa=screen.get(a.id);
+        for (let j=i+1;j<nodes.length;j++) {
+          const b=nodes[j],pb=screen.get(b.id);
+          const gap=Math.hypot(pa[0]-pb[0],pa[1]-pb[1]);
+          if(gap<clearance.get(a.id))clearance.set(a.id,gap);
+          if(gap<clearance.get(b.id))clearance.set(b.id,gap);
+        }
+      }
+      const ordered = [...nodes].sort((a,b)=>screen.get(a.id)[2]-screen.get(b.id)[2]);
+      for (const node of ordered) {
+        const [x,y,z] = screen.get(node.id);
+        const chosen = node.id===state.selected || node.id===hoverNode;
+        const lit = highlights.has(node.id) || chosen;
+        const depthCue = clamp(.79+.17*z,.63,1);
+        const exposure = (chosen ? 1 : highlights.size && !lit ? .35 : lit ? .95 : .85)*depthCue;
+        const dense = nodes.length>24;
+        const radius = clamp(unit*(dense?.015:.021),2,4.4)*(chosen?2.05:lit?1.75:1)*depthCue;
+        const largestHalo = radius*(chosen?5.0:4.3);
+        const gap=clearance.get(node.id);
+        const halo = Math.min(largestHalo, Math.max(lit?3.6:radius*1.7,gap*(lit?.67:.49)));
+        const light = ctx.createRadialGradient(x,y,0,x,y,halo);
+        light.addColorStop(0,'rgba(255,255,247,'+exposure+')');
+        light.addColorStop(.075,'rgba(255,250,231,'+exposure+')');
+        light.addColorStop(.16,ink(node.region,exposure));
+        light.addColorStop(.29,ink(node.region,exposure*.54));
+        light.addColorStop(.53,ink(node.region,exposure*.17));
+        light.addColorStop(1,ink(node.region,0));
+        ctx.fillStyle = light; ctx.fillRect(x-halo,y-halo,halo*2,halo*2);
+        if(lit){
+          const core=Math.min(radius,Math.max(1.6,gap*.30));
+          ctx.beginPath();ctx.arc(x,y,core,0,TAU);
+          ctx.fillStyle=ink(node.region,.83);ctx.fill();
+          ctx.beginPath();ctx.arc(x,y,core*.54,0,TAU);
+          ctx.fillStyle='rgba(255,252,245,.92)';ctx.fill();
+        }
+        if (chosen) {
+          ctx.beginPath();ctx.arc(x,y,Math.min(radius*2.15,Math.max(4,gap*.47)),0,TAU);
+          ctx.lineWidth=.85;ctx.strokeStyle=ink(node.region,.92);ctx.stroke();
+        }
+        hitNodes.push({id:node.id,x,y,hitRadius:clamp(halo*.7,6,10)});
+      }
+      ctx.restore();
+    }
+    function drawBrainBody(ctx){
+      if(cortexDirty || sampledTime!==time){
+        if(cortexDirty) projectStrands();
+        sampledTime=time;
+        cortexContext.clearRect(0,0,width,height);drawCortex(cortexContext);
+        bloomContext.clearRect(0,0,bloom.width,bloom.height);bloomContext.filter='blur(2.2px)';
+        bloomContext.drawImage(cortexLayer,0,0,bloom.width,bloom.height);cortexDirty=false;
+      }
+      ctx.save();ctx.globalAlpha=.63;ctx.globalCompositeOperation='screen';ctx.drawImage(bloom,0,0,width,height);ctx.restore();
+      ctx.drawImage(cortexLayer,0,0,width,height);drawNetwork(ctx);
+    }
+    function draw(){
+      if(!playing||!width||!height)return;
+      ctx.clearRect(0,0,width,height);
+      if(state.archive){drawGalaxy();dirty=false;return;}
+      drawBackdrop(ctx);drawBase(ctx);drawRings(ctx);drawBrainBody(ctx);
+      dirty=false;
+    }
+    function drawTransitionPlanes(subject,distant,near){
+      drawBackdrop(distant);
+      // The upper lens and lower projector share one cached texture. Split only
+      // the optics at their empty midline, before compositing the rings or cortex.
+      drawBase(near);
+      distant.save();distant.beginPath();distant.rect(0,0,width,cy);distant.clip();
+      distant.drawImage(near.canvas,0,0,width,height);distant.restore();
+      near.clearRect(0,0,width,cy);
+      drawRings(distant);
+      drawBrainBody(subject);
+    }
+    function resize(){
+      if(!playing || !canvas.clientWidth || !canvas.clientHeight)return;
+      width=canvas.clientWidth;height=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,2);
+      canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+      bloom.width=Math.ceil(width*.28);bloom.height=Math.ceil(height*.28);cortexLayer.width=canvas.width;cortexLayer.height=canvas.height;cortexContext.setTransform(dpr,0,0,dpr,0,0);cortexDirty=true;
+      grainLayer.width=canvas.width;grainLayer.height=canvas.height;grains.setTransform(dpr,0,0,dpr,0,0);
+      unit=Math.min(width*.333,height*.337)*magnification;cx=width*.50;cy=height*.455;dirty=true;draw();
+    }
+    const observer=new ResizeObserver(resize);observer.observe(canvas);
+    function animate(now){
+      frame=requestAnimationFrame(animate);
+      if(document.hidden||canvas.style.opacity==='0'||now-last<32)return;
+      const dt=Math.min(.06,(now-last)/1000);last=now;
+      if(!reduced()){time+=dt;if(state.spinning&&!drag)applyRotation([0,1,0],dt*.056);}
+      if(dirty||!reduced())draw();
+    }
+    function pointer(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+    function hitTest(x,y){
+      let nearest=null,nodeDistance=Infinity;
+      for(const n of hitNodes) {
+        const distance=Math.hypot(n.x-x,n.y-y);
+        if(distance<=n.hitRadius && distance<=nodeDistance){nearest=n;nodeDistance=distance;}
+      }
+      if(nearest)return {id:nearest.id};
+      let distance=7,axis=-1,tangent=[1,0];
+      for(const ring of hitRings){
+        for(let j=1;j<ring.points.length;j++){
+          const [a,b]=[ring.points[j-1],ring.points[j]],dx=b[0]-a[0],dy=b[1]-a[1];
+          const t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1);
+          const d=Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);
+          if(d<distance){distance=d;axis=ring.axis;const len=Math.hypot(dx,dy)||1;tangent=[dx/len,dy/len];}
+        }
+      }
+      return {axis,tangent};
+    }
+    canvas.style.touchAction='none';
+    canvas.addEventListener('pointerdown',e=>{
+      if(drag||e.button!==0)return;
+      const [x,y]=pointer(e),hit=hitTest(x,y);
+      drag={...hit,x,y,lastX:x,lastY:y,moved:false};
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove',e=>{
+      const [x,y]=pointer(e);
+      if(!drag){
+        const hit=hitTest(x,y);hoverAxis=hit.axis??-1;hoverNode=hit.id??null;
+        canvas.style.cursor=hoverNode?'pointer':'grab';dirty=true;return;
+      }
+      if(!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<4)return;
+      if(!drag.moved){state.spinning=false;callbacks.onRotate?.(drag.axis>=0?drag.axis:null);drag.moved=true;}
+      canvas.style.cursor='grabbing';
+      const dx=x-drag.lastX,dy=y-drag.lastY;
+      if(drag.axis>=0)applyRotation(AXES[drag.axis],(dx*drag.tangent[0]+dy*drag.tangent[1])/unit);
+      else{applyRotation([0,1,0],dx*.008);applyRotation([1,0,0],dy*.008);}
+      drag.lastX=x;drag.lastY=y;
+    });
+    canvas.addEventListener('pointerup',()=>{
+      if(drag&&!drag.moved){
+        if(drag.id!=null)callbacks.onSelect?.(drag.id);
+        else if(drag.axis>=0){state.spinning=false;applyRotation(AXES[drag.axis],.16);callbacks.onRotate?.(drag.axis);}
+      }
+      drag=null;canvas.style.cursor='grab';dirty=true;
+    });
+    canvas.addEventListener('pointercancel',()=>{drag=null;dirty=true;});
+    canvas.addEventListener('pointerleave',()=>{hoverAxis=-1;hoverNode=null;dirty=true;});
+    function setState(next){
+      if(next.archive!==undefined&&next.archive!==state.archive){
+        cortexDirty=true;hoverNode=null;hoverAxis=-1;drag=null;canvas.style.cursor='grab';
+      }
+      state={...state,...next};highlights=new Set(state.highlighted||[]);nodes=(state.nodes||[]).filter(n=>rgb[n.region]);
+      edges=(state.edges||[]).map(e=>{
+        const h=stableHash(e.from+'|'+e.to);
+        return {...e,sign:h%2?1:-1,phase:h%71/71};
+      });dirty=true;draw();
+    }
+    resize();frame=requestAnimationFrame(animate);
+    return {setState,drawTransitionPlanes,setVisible(visible){
+      if(playing===visible)return;
+      playing=visible;
+      if(playing){resize();last=performance.now();frame=requestAnimationFrame(animate);}
+      else {cancelAnimationFrame(frame);drag=null;}
+    },refreshPositions(){positions=positionLibrary(window.wikiSnapshot.nodes);},setDetailView(enabled){magnification=enabled?1.72:1;resize();},reset(){
+      if(state.archive){galaxyPose=galaxyHome();dirty=true;draw();return;}
+      magnification=1;pose=initialPose();resize();},
+      rotateAxis(index,delta){if(AXES[index]&&Number.isFinite(delta))applyRotation(AXES[index],delta);},
+      destroy(){observer.disconnect();cancelAnimationFrame(frame);}
+    };
+  };
+})();
+
+
+
+
+</script><script>
+(() => {
+  'use strict';
+  const library = window.wikiSnapshot;
+  const live = library.live;
+  const isLightMode = () => document.documentElement.dataset.appearance==='light';
+  async function localAction(action,args){
+    const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,args})});
+    const reply=await response.json();
+    if(!response.ok) throw new Error(reply.error || '本地服务不可用');
+    return reply.result;
+  }
+  function createArchiveSamples() {
+    // Each row is a deliberately fictional, self-contained note. Its fixed ID also
+    // identifies the star after a reload, a search or a trip back to the brain.
+    const collections = [
+      ['额叶', '表述', '写作与表达', [
+        ['周报先写结论', '把本周最重要的变化放在第一句，后面附一个能说明变化的数字。'],
+        ['会议纪要里的三个动词', '用「决定」「尝试」「搁置」标注议题，读者能直接找到要跟进的讨论。'],
+        ['给术语配一句白话', '写到增量同步时，补一句「这次只传昨天以后改过的文件」。'],
+        ['把请求写成可选项', '征求排期意见时给出周二与周四两个时段，并写清各自需要谁到场。'],
+        ['修改稿保留原句', '反馈文案时并排放原句和建议稿，让作者看见要改的是哪个词。'],
+        ['用日期说清截止时间', '把「下周交」改成具体日期和时区，跨团队排期更容易对齐。'],
+        ['让问题标题能被搜到', '标题写上具体对象和现象，例如「CSV 导入后邮编少了一位」。'],
+        ['用一行交代例外', '写完通用流程后，把需要人工确认的情形单列出来。'],
+        ['用原话解释分歧', '复盘时摘出双方对「完成」的定义，分别补上各自期待的交付物。'],
+        ['录屏说明先给时间点', '报告按钮遮挡时附上录屏的 00:18，方便对方直接跳到出错画面。']
+      ]],
+      ['海马', '场景', '项目现场', [
+        ['现场演示没有网络', '在演示前准备一组本地数据，并完整走一遍离线路径。'],
+        ['换班时留下停靠点', '交班记录写到最后完成的步骤，同时注明下一班要先检查哪一项。'],
+        ['只读账号走查', '在只读角色下打开项目，记录还能看见的入口以及被隐藏的操作。'],
+        ['小屏设备验收', '用窄屏浏览器试点最靠边的控件，核对键盘展开后的可用空间。'],
+        ['为新人准备起跑样例', '第一次运行只放一条完整记录，让新人先从输入一直走到输出。'],
+        ['双人评审轮换角色', '第一轮一人操作一人记现象，第二轮交换角色再走一次。'],
+        ['访谈现场遇到沉默', '请参与者复述刚才想做什么，把回答逐字记进观察笔记。'],
+        ['新旧流程并行一天', '挑同一笔样例订单在两套流程各跑一次，逐项核对结果。'],
+        ['跨时区交付日历', '项目日历同时标出交付方与接收方的当地日期，保留交接时间窗。'],
+        ['收尾时冻结材料清单', '给最终交付件列出名称和版本，草稿留在单独的工作目录。']
+      ]],
+      ['颞叶', '技术点', '表格与数据', [
+        ['CSV 邮编保留前导零', '导入样例表时把邮编列指定为文本，用 00123 检查结果。'],
+        ['区分空字符串和零', '为缺值、空字符串和数字零各写一行，分别观察汇总结果。'],
+        ['日期歧义用样本识别', '在日期列加一条 11 月 23 日的记录，核对导入器采用的月日顺序。'],
+        ['中文逗号留在备注里', '给备注列写入中文逗号与英文逗号，确认引用字段导出后仍是同一列。'],
+        ['从重复行找主键', '保留两条名称相同但编号不同的订单，检查去重依据。'],
+        ['排序时带上整行', '给每条记录分配不同的颜色和编号，按金额排序后核对它们是否仍然配对。'],
+        ['联表之前统一单位', '将一张表中的毫米换算为米，再比较另一张表的长度字段。'],
+        ['给统计设定分母', '算完成率时先约定取消的订单是否进入总数。'],
+        ['数字列混入空格', '检查样例数字两端的空格，清理后用求和结果验证类型转换。'],
+        ['分页边界查漏行', '在页尾和下一页开头记录相邻的两个编号，确认翻页时既不丢行也不重复。']
+      ]],
+      ['颞叶', '问题', '开发排查', [
+        ['文件名大小写不同', '本地能打开而构建时报错时，把引用路径逐字符对照实际文件名。'],
+        ['缓存留下旧图标', '给资源换一个带版本的名称，核对刷新后浏览器请求的文件。'],
+        ['配置读取顺序颠倒', '在两份样例配置里为同一项填写不同值，查看运行时实际采用哪一个。'],
+        ['导出时漏掉最后一页', '用刚好多一条记录的分页数据复现，检查停止条件。'],
+        ['文本换行导致高度跳变', '保留一条极短标题和一条超长标题，比较列表切换前后的高度。'],
+        ['定时任务重复执行', '为每次启动写入唯一编号，再用日志区分两次调度和一次任务重试。'],
+        ['输入法回车提前提交', '用中文输入法选词后再回车，分别记录选词和提交两次事件。'],
+        ['保存按钮连续点击', '快速点击两次，核对本地记录条数与按钮等待状态。'],
+        ['窗口缩小时光点消失', '固定一个已选星点，改变窗口尺寸并核对它的投影坐标。'],
+        ['时区切换后日期偏移', '保留原始时间戳，在两个时区展示同一条记录并比较日期标签。']
+      ]],
+      ['枕叶', '技术点', '界面与动效', [
+        ['星点的选中光圈', '给选中的星点加一圈细线，在亮色和暗色区域分别检查可见度。'],
+        ['暗色面板的文字层级', '正文使用较亮灰色，时间与来源用较暗一档，先检查小字号内容。'],
+        ['玻璃边缘只留一道反光', '把高光集中在面板上缘，检查深色背景下的边界是否清晰。'],
+        ['流动粒子的尾迹长度', '缩短密集区域的尾迹，观察两个邻近记忆点是否仍能分辨。'],
+        ['星环前后遮挡', '将远侧半环降低亮度，让近侧半环在绕行时更容易被追踪。'],
+        ['重置视角的落点', '分别从俯视和侧视触发复位，比较两次停稳后的脑体中心。'],
+        ['减少动态时保留反馈', '开启系统减少动态效果后，用选中光圈和文字状态确认操作结果。'],
+        ['细线在高分屏变虚', '核对画布像素尺寸与显示尺寸，缩放后重新描画测试线。'],
+        ['窄屏标签的触摸范围', '保留简短标签，同时扩大可点区域，用单手尝试相邻选项。'],
+        ['键盘焦点经过暗色卡片', '只用 Tab 键依次经过搜索框和结果项，确认每一步都能看到焦点。']
+      ]],
+      ['胼胝体', '技术点', '助手交接', [
+        ['交接时传稳定编号', '交给第二个助手时附记忆 ID，对方可直接读取选定条目。'],
+        ['长对话交接压成三句', '写清目标、已试方法和下一步待验证的问题。'],
+        ['跨模型保留原单位', '在交接字段里连同数值一起传递单位，回读时核对双方的表示。'],
+        ['先给摘要再取全文', '先交换标题与两行摘要，需要证据时再按编号取具体段落。'],
+        ['交接回执对应请求', '每个回执携带原请求编号，便于查找是哪一次协作返回的答案。'],
+        ['批量结果保留次序', '请求三个记忆编号，核对返回条目的编号与输入顺序。'],
+        ['并行意见留下出处', '将两个助手的建议分别标明来源，之后再汇总相同点。'],
+        ['工具超时的交接说明', '把最后完成的步骤与尚未完成的步骤分开记录，便于另一个助手接手。'],
+        ['传递检索范围', '任务说明附上项目名和时间范围，避免对方跨项目找同名材料。'],
+        ['重拾之后同步状态', '回执附上最新记忆层和记录编号，让下一次读取指向活跃记忆。']
+      ]],
+      ['杏仁核', '表述', '对话语气', [
+        ['给困惑留一个例子', '对话样本里出现「没看懂」时，先用一个短例子重新解释。'],
+        ['把着急和截止时间分开', '记录示例里明确提到的截止时间，把对语气的猜测单独标出来。'],
+        ['把鼓励写具体', '示例反馈点出对方找到了哪一处差异，让肯定落到可观察的行为上。'],
+        ['暂停后重述目标', '对话中断再继续时，先用一句话复述上次定下的目标。'],
+        ['保留对方的疑问词', '摘录「可能」与「确定」时保留原词，便于比较说话者的把握程度。'],
+        ['成功后的简短回执', '示例对话只回「复测通过，结果在第二行」，把下一步留给对方决定。'],
+        ['识别玩笑的上下文', '保存玩笑前后的两句原文，方便回看当时谈论的具体事情。'],
+        ['复盘先记原话', '示例复盘把「这一步终于跑通」与观察者的心情猜测放在不同字段。'],
+        ['把笼统反馈拆成选择', '遇到「有点怪」时，询问出现问题的是颜色、速度还是位置。'],
+        ['结束讨论时确认待办', '示例结尾用一句话复述双方约定，再请对方指出遗漏。']
+      ]],
+      ['海马', '场景', '资料整理', [
+        ['照片按事件归拢', '将同一次现场记录放进同一目录，保留原拍摄时间以便核对顺序。'],
+        ['扫描件补上可找的标题', '文件名写上单据类型与月份，让搜索不用依赖图片里的文字。'],
+        ['会议草稿和定稿配对', '两个文件共用会议日期与主题，额外标出草稿或定稿。'],
+        ['整理下载文件夹', '先按来源分堆，再给还会用到的文件加用途备注。'],
+        ['附件与笔记互相定位', '正文写入附件文件名，在附件清单中写回所属笔记。'],
+        ['录音对应到议题', '给每段讨论标记开始分钟数，回听时按议题跳转。'],
+        ['给旧项目留索引页', '在入口页列出最终交付件、最后一份纪要和遗留问题。'],
+        ['截图记录环境信息', '截图旁补上页面版本、屏幕尺寸和当前操作步骤。'],
+        ['书摘回到具体页码', '每条书摘保留章节与页码，下一次引用可以直接翻回原处。'],
+        ['同名文档补上来源', '遇到两份同名说明书时，在索引标题加上发布方或版本号。']
+      ]],
+      ['枕叶', '问题', '图谱交互', [
+        ['拖动星团误选记忆', '短按与长距离拖动各做一次，记录抬起指针时是否触发详情。'],
+        ['搜索后亮点没有更新', '用一个只匹配单条记忆的关键词，核对列表数量与画布上可选星点。'],
+        ['透过星云点到远处星点', '让两颗星在投影中接近，比较点击位置与最终打开的标题。'],
+        ['空星团也能返回', '在空结果下保留返回入口，检查切回脑体后的搜索状态。'],
+        ['转场中调整窗口', '切换星空时改变窗口宽度，检查最终视图和控件能否操作。'],
+        ['输入框抢走方向键', '在搜索框内移动光标，观察脑体旋转是否被意外触发。'],
+        ['详情卡长标题折行', '用带有长英文文件名的标题，检查卡片是否出现横向滚动。'],
+        ['返回后选中态丢失', '重拾单个星点后返回，核对脑体的高亮与详情标题是否对应。'],
+        ['搜索结果数字没复位', '清空关键词，核对全部记忆的数量和列表末尾。'],
+        ['打开弹窗后还在旋转', '显示详情弹窗时转动滚轮，检查输入事件落到哪个视图。']
+      ]],
+      ['额叶', '表述', '复盘习惯', [
+        ['一行写出今天的判断', '样例日志先记做了什么决定，再补一句最主要的依据。'],
+        ['把假设写成可验证的问题', '把「加载有点慢」改写为「同一批 100 条记录第二次打开是否更快」。'],
+        ['结束前留下一个问题', '在例行复盘末尾保留一条仍有价值的疑问，作为下一次起点。'],
+        ['记下最短复现路径', '删去与现象无关的操作，保留仍能复现问题的最少步骤。'],
+        ['为习惯留下反例', '在示例偏好后记录一个不适用的场景，便于下次判断。'],
+        ['给决定设置复查日', '在样例决策后附上复查日期，届时回看依赖的条件是否改变。'],
+        ['给备选方案留一行', '写清当时还考虑了哪条路，以及在哪种条件下值得重新尝试。'],
+        ['把未完成拆成下一步', '把「继续整理」收窄成「先给前三份报表补上月份」。'],
+        ['用样例核对理解', '交付前复述一个输入和对应输出，让双方确认验收标准。'],
+        ['标出值得重拾的线索', '在归档前写下未来可能用来寻找这段记忆的两个关键词。']
+      ]]
+    ];
+    const samples = [];
+    const referenceTime = Date.parse('2026-11-29T13:15:00+08:00');
+    for (const [region, section, group, entries] of collections) {
+      for (const [title, summary] of entries) {
+        const number = samples.length + 1;
+        const code = String(number).padStart(3,'0');
+        samples.push({
+          id:'demo-archive-v1-'+code, isTestMemory:true, sourcePath:null,
+          region, section, group, title, summary,
+          scene:group+' · 模拟工作记录',
+          state:'测试数据 · '+(section==='问题'?'待验证 1':'事实 1'),
+          evidence:'内置遗忘层样本 '+code+'，由「'+group+'」模拟情境生成。',
+          depth:(12 + number*19 % 77)/100,
+          updated:new Date(referenceTime - (number-1)*2*3600000).toISOString()
+        });
+      }
+    }
+    return samples;
+  }
+  const projectAuthor = document.querySelector('meta[name="author"]').content.trim();
+  const repository = document.querySelector('meta[name="github-repository"]').content.trim();
+  const aboutDialog=document.getElementById('aboutDialog');
+  const aboutOpen=document.getElementById('aboutOpen');
+  const settingsOpen=document.getElementById('settingsOpen');
+  const offlineSettings=document.getElementById('offlineSettings');
+  if(!live)settingsOpen.setAttribute('aria-haspopup','dialog');
+  settingsOpen.onclick=()=>{
+    if(live)location.assign('/?'+new URLSearchParams({project:live.project,view:'settings'}));
+    else offlineSettings.showModal();
+  };
+  offlineSettings.addEventListener('close',()=>settingsOpen.focus({preventScroll:true}));
+  if(projectAuthor){
+    const authorLink=document.createElement('a');
+    authorLink.textContent=projectAuthor;
+    authorLink.href='https://github.com/'+encodeURIComponent(projectAuthor);
+    authorLink.target='_blank'; authorLink.rel='noopener noreferrer';
+    document.getElementById('aboutAuthor').replaceChildren(authorLink);
+  }
+  if(/^https:\/\/github\.com\/[a-z\d-]+\/[a-z\d_.-]+\/?$/i.test(repository)){
+    const repoLink=document.createElement('a');
+    repoLink.href=repository; repoLink.target='_blank'; repoLink.rel='noopener noreferrer';
+    repoLink.textContent='打开本作品仓库';
+    document.getElementById('aboutRepository').replaceChildren(repoLink);
+  }
+  aboutOpen.onclick=()=>aboutDialog.showModal();
+  aboutDialog.addEventListener('close',()=>aboutOpen.focus({preventScroll:true}));
+  function evidenceTotals(nodes) {
+    let facts=0, pending=0;
+    for(const node of nodes){
+      for(const match of node.state.matchAll(/(事实|待验证|未验证)\s*(\d+)/g)){
+        if(match[1]==='事实') facts+=Number(match[2]);
+        else pending+=Number(match[2]);
+      }
+    }
+    return {facts,pending};
+  }
+  const archiveSamples = live ? [] : createArchiveSamples();
+  library.nodes.push(...archiveSamples);
+  for(const group of library.groups){
+    const topics = new Map(group.items.map(item => [item.title,item]));
+    for(const sample of archiveSamples.filter(node => node.section===group.title)){
+      if(!topics.has(sample.group)){
+        const item={title:sample.group,ids:[]};
+        topics.set(item.title,item); group.items.push(item);
+      }
+      topics.get(sample.group).ids.push(sample.id);
+    }
+  }
+  const byId = new Map(library.nodes.map(node => [node.id, node]));
+  const colors = new Map(library.regions.map(region => [region.name, region.color]));
+  const $ = id => document.getElementById(id);
+  const storageKey = 'light-memory-atlas-wiki-lab-v1';
+  const clockStart = Date.now();
+  const demoTime = Date.parse(library.asOf);
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const moodColors = {平静:'#80dce7', 专注:'#ad9af0', 愉悦:'#f2d47e'};
+  let saved;
+  try { saved = live ? {} : JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; }
+  catch { saved = {}; }
+  const forgotten = new Set((Array.isArray(saved.forgotten) ? saved.forgotten : []).filter(id => byId.has(id)));
+  if(saved.archiveSampleVersion !== 1){
+    for(const node of archiveSamples) forgotten.add(node.id);
+  }
+  const logs = Array.isArray(saved.logs) && saved.logs.length ? saved.logs : [...library.logs].sort((a,b) => Date.parse(b.at) - Date.parse(a.at));
+  const logClockStart = Math.max(demoTime, ...logs.map(log => Date.parse(log.at)).filter(Number.isFinite));
+  let archive = false, showList = false, topic = null, selected = null, axis = 0;
+  let spinning = !motionPreference.matches;
+  let scene, lastSceneState;
+  function element(tag, text, className) {
+    const item = document.createElement(tag);
+    if (text !== undefined) item.textContent = text;
+    if (className) item.className = className;
+    return item;
+  }
+  function button(label, action, className) {
+    const b = element('button', label, className);
+    b.type = 'button';
+    b.onclick = action;
+    return b;
+  }
+  function animateLayerTransition(toArchive, onSwitch, onFinish) {
+    const brain = $('brain'), viewport = brain.parentElement;
+    const shell = viewport.closest('.console');
+    const switchAt = toArchive ? .67 : .31;
+    const width = brain.clientWidth, height = brain.clientHeight;
+    const originalOpacity = brain.style.opacity;
+    let overlay, frame, timer, revealed = false, finished = false;
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      onSwitch();
+      if (toArchive) brain.style.opacity = originalOpacity;
+    }
+    function finish() {
+      if (finished) return;
+      finished = true;
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', interrupt);
+      motionPreference.removeEventListener('change', interrupt);
+      window.removeEventListener('resize', finish);
+      window.removeEventListener('memory-appearance-change', finish);
+      try { reveal(); }
+      finally {
+        brain.style.opacity = originalOpacity;
+        overlay?.remove();
+        shell.classList.remove('layer-transition');
+        shell.style.removeProperty('--layer-panel-opacity');
+        onFinish();
+      }
+    }
+    function interrupt() {
+      if (document.hidden || motionPreference.matches) finish();
+    }
+    if (!scene || document.hidden || motionPreference.matches || !width || !height) {
+      finish();
+      return finish;
+    }
+    try {
+      const duration = toArchive ? 1560 : 1480, cx = width * .5, cy = height * .455;
+      const scale = Math.min(1.5, brain.width / width);
+      const radius = Math.min(width * .333, height * .337)
+        * ($('detailView').getAttribute('aria-pressed') === 'true' ? 1.72 : 1);
+      function surface() {
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(width * scale));
+        canvas.height = Math.max(1, Math.round(height * scale));
+        const g = canvas.getContext('2d');
+        g.scale(canvas.width / width, canvas.height / height);
+        return {canvas, g};
+      }
+      // Capture the cortex only while it is the live layer. On return this also
+      // captures the newly recovered memory and the original viewing angle.
+      const subject = surface(), distant = surface(), near = surface();
+      const starfield = toArchive ? null : surface();
+      if (toArchive) scene.drawTransitionPlanes(subject.g,distant.g,near.g);
+      else starfield.g.drawImage(brain,0,0,width,height);
+
+      const {canvas, g} = surface();
+      overlay = canvas;
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
+      viewport.append(overlay);
+      g.drawImage(brain, 0, 0, width, height);
+      brain.style.opacity = '0';
+      shell.classList.add('layer-transition');
+      const ease = (from, to, value) => {
+        const t = Math.max(0, Math.min(1, (value - from) / (to - from)));
+        return t*t*(3 - 2*t);
+      };
+      function plane(layer, factor, opacity) {
+        if (opacity <= 0) return;
+        g.globalAlpha = opacity;
+        g.drawImage(layer.canvas, cx*(1-factor), cy*(1-factor), width*factor, height*factor);
+      }
+      function drawRecedingStars(progress) {
+        const visibility = 1-ease(.18,.49,progress);
+        if (visibility<=0) return;
+        // A few faint exposures follow the paths of the stars actually visible
+        // at the click. Their trails taper as the cluster recedes into the lumen.
+        const shutter = ease(.02,.18,progress)*(1-ease(.30,.49,progress));
+        g.save();
+        g.translate(cx,cy);
+        g.globalCompositeOperation='screen';
+        for(let echo=4;echo>=0;echo--){
+          if(echo && !shutter) continue;
+          const retreat=ease(0,.48,progress-echo*.010);
+          const factor=Math.exp(-2.15*retreat);
+          g.save();
+          g.rotate(-.14*retreat);
+          g.scale(factor,factor);
+          g.globalAlpha=visibility*(echo?shutter*(5-echo)*.024:1);
+          g.drawImage(starfield.canvas,-cx,-cy,width,height);
+          g.restore();
+        }
+        g.restore();
+      }
+      // Perspective along a hollow bundle of axons. Neighboring filaments share a
+      // helix, so bends and individual impulses move past the eye at different depths.
+      const bundles = Array.from({length: 14}, (_, i) => {
+        const angle = (i + .21*Math.sin(i*7.1))*Math.PI/7;
+        return {angle, twist: .16*Math.sin(i*2.3), phase: i*2.17,
+          color: i%6 === 0 ? '130,226,246' : Math.cos(angle)<0 ? '255,198,107' : '221,153,255'};
+      });
+      function drawAxons(t, gain) {
+        const travel = 7.5 * t, lens = radius * 1.45;
+        g.globalCompositeOperation = 'lighter';
+        g.lineCap = 'round';
+        for (const {angle, twist, phase, color} of bundles) {
+          for (let strand=0; strand<4; strand++) {
+            g.beginPath();
+            const offset = strand - 1.5;
+            for (let j=0; j<=34; j++) {
+              const distance = .48 * Math.pow(19, j/34), z = distance + travel;
+              const a = angle + twist*z + .22*Math.sin(z*.94+phase)
+                + offset*(.015+.025*Math.sin(z*2.3+phase));
+              const r = 1.08 + .19*Math.sin(z*1.7+phase) + .03*offset;
+              const x = cx + (Math.cos(a)*r + .09*Math.sin(z*.81)) * lens/distance;
+              const y = cy + (Math.sin(a)*r + .07*Math.cos(z*.74)) * lens/distance;
+              if (!j) g.moveTo(x,y); else g.lineTo(x,y);
+            }
+            g.strokeStyle = 'rgb('+color+')';
+            g.lineWidth = strand===1 ? 1.1 : .65;
+            g.globalAlpha = gain * (strand===1 ? .62 : .31);
+            g.stroke();
+          }
+          const dist = .8 + (phase*.37 + 9 - t*3.1) % 4.2;
+          const z = dist + travel;
+          const a = angle + twist*z + .22*Math.sin(z*.94+phase);
+          const r = 1.08 + .19*Math.sin(z*1.7+phase);
+          const x = cx + (Math.cos(a)*r + .09*Math.sin(z*.81))*lens/dist;
+          const y = cy + (Math.sin(a)*r + .07*Math.cos(z*.74))*lens/dist;
+          const size = Math.max(1.4, radius*.027/dist);
+          const glow = g.createRadialGradient(x,y,0,x,y,size);
+          glow.addColorStop(0,'#fff');
+          glow.addColorStop(.20,'rgba('+color+',.95)');
+          glow.addColorStop(1,'rgba('+color+',0)');
+          g.globalAlpha = gain * Math.min(1,(dist-.8)*3,(5-dist)*3);
+          g.fillStyle = glow;
+          g.fillRect(x-size,y-size,size*2,size*2);
+        }
+        g.globalCompositeOperation = 'source-over';
+        g.globalAlpha = 1;
+      }
+      let start;
+      function paint(now) {
+        try {
+          start ??= now;
+          const progress = Math.min(1, (now-start)/duration);
+          if (progress >= 1) { finish(); return; }
+          const t = toArchive ? progress : 1-progress;
+          // Both glass panels go dark across the same frame that swaps their contents.
+          const panelOpacity = progress < switchAt
+            ? 1-ease(switchAt-.30,switchAt-.035,progress)
+            : ease(switchAt+.025,switchAt+.30,progress);
+          shell.style.setProperty('--layer-panel-opacity', String(panelOpacity));
+          if (!revealed && progress >= switchAt) {
+            reveal();
+            if (!toArchive) scene.drawTransitionPlanes(subject.g,distant.g,near.g);
+          }
+          const dolly = .93 * ease(0,.36,t), dive = ease(.29,.79,t);
+          // Focal length falls in proportion to subject distance; at depth 3
+          // the silhouette holds its size while the near and far planes diverge.
+          const focal = (3-dolly)/3;
+          const project = z => focal*z/(z-dolly);
+          g.clearRect(0,0,width,height);
+          g.globalAlpha = ease(.24,.62,t)*(toArchive ? 1 : ease(0,.28,progress));
+          g.fillStyle = '#060c18';
+          g.fillRect(0,0,width,height);
+          g.globalAlpha = 1;
+          plane(distant, project(7)*(1+dive*.24), 1-ease(.31,.63,t));
+          plane(near, project(1.68)*(1+dive*2), 1-ease(.29,.60,t));
+          plane(subject, project(3)*(1+4.8*dive*dive), 1-ease(.43,.69,t));
+          g.globalAlpha = 1;
+          const fibers = ease(.30,.57,t)*(1-ease(.70,1,t));
+          if (fibers > 0) drawAxons(dive + .52*ease(.61,1,t), fibers);
+          if (!toArchive) drawRecedingStars(progress);
+          if (toArchive && revealed) {
+            // Let the live starfield emerge through the lumen at the vanishing point.
+            const opening = Math.hypot(width*.51,height*.56)*ease(switchAt,1,t);
+            const feather = Math.max(1,radius*.32);
+            const iris = g.createRadialGradient(cx,cy,Math.max(0,opening-feather),cx,cy,opening+feather);
+            iris.addColorStop(0,'#fff');
+            iris.addColorStop(1,'transparent');
+            g.globalCompositeOperation = 'destination-out';
+            g.fillStyle = iris;
+            g.fillRect(0,0,width,height);
+            g.globalCompositeOperation = 'source-over';
+            overlay.style.opacity = String(1-ease(.84,1,t));
+          }
+          frame = requestAnimationFrame(paint);
+        } catch (error) { console.error(error); finish(); }
+      }
+      document.addEventListener('visibilitychange', interrupt);
+      motionPreference.addEventListener('change', interrupt);
+      window.addEventListener('resize', finish, {once:true});
+      window.addEventListener('memory-appearance-change', finish, {once:true});
+      timer = setTimeout(finish, duration + 800);
+      frame = requestAnimationFrame(paint);
+    } catch (error) { console.error(error); finish(); }
+    return finish;
+  }
+  function persist() {
+    if(live) return;
+    try {localStorage.setItem(storageKey, JSON.stringify({archiveSampleVersion:1,forgotten:[...forgotten], logs:logs.slice(0,10)}));}
+    catch { $('notice').textContent = '浏览器存储不可用，操作对本次打开有效。'; }
+  }
+  function record(text) {
+    logs.unshift({at:new Date(logClockStart + Date.now() - clockStart).toISOString(),text});
+    logs.splice(10);
+    $('notice').textContent = text;
+    persist();
+  }
+  function scope() {
+    if(live) return library.nodes;
+    if(archive) return archiveMatches(library.nodes.filter(n=>forgotten.has(n.id)));
+    const needle = $('query').value.trim().toLowerCase();
+    return library.nodes.filter(node => forgotten.has(node.id) === archive
+      && (!$('region').value || node.region === $('region').value)
+      && (!needle || [node.title,node.region,node.scene,node.summary,node.evidence,node.sourcePath].join(' ').toLowerCase().includes(needle)));
+  }
+  function updateMotion() {
+    $('motion').textContent = spinning ? '暂停自转' : '开启自转';
+    $('motion').setAttribute('aria-pressed', String(spinning));
+  }
+  function choose(id) {
+    if (!scope().some(n => n.id === id)) return;
+    if(live && !archive && live.page.grouped) {openCluster(byId.get(id));return;}
+    if (topic && !topic.ids.includes(id)) topic = null;
+    if (!archive && !library.groups[activeCategory].items.some(item=>item.ids.includes(id))) {
+      const match=library.groups.findIndex(group=>group.items.some(item=>item.ids.includes(id)));
+      if (match>=0) activeCategory=match;
+    }
+    selected = id;
+    spinning = false;
+    $('notice').textContent = '已定位 · ' + byId.get(id).title;
+    render();
+    revealInspector();
+    if(live) localAction('memory.detail',{id,open:!archive}).then(detail=>{
+      if(selected!==id) return;
+      byId.get(id).evidence=detail.sources.map(s=>s.excerpt).join(' · ');
+      const excerpt=$('inspector').querySelector('[data-role="source-excerpt"]');
+      if(excerpt) excerpt.textContent=byId.get(id).evidence;
+    }).catch(error=>{$('notice').textContent=error.message;});
+  }
+  function revealInspector() {
+    const inspector = $('inspector');
+    if(!isLightMode()) {
+      inspector.tabIndex=-1;
+      inspector.focus({preventScroll:true});
+    }
+    if (matchMedia('(min-width:901px)').matches) {
+      const panel = inspector.closest('.panel');
+      if (inspector.offsetTop > panel.scrollTop + panel.clientHeight - 80) panel.scrollTop = inspector.offsetTop - 22;
+    } else {
+      inspector.scrollIntoView({block:'nearest'});
+    }
+  }
+  function nodeButton(node) {
+    const b = button(node.title, () => choose(node.id), 'node-choice');
+    b.style.setProperty('--node-color',colors.get(node.region));
+    b.setAttribute('aria-pressed', String(selected === node.id));
+    return b;
+  }
+  const tabNames = ['表述','技术点','场景','问题'];
+  let activeCategory = 3;
+  let lastRenderedCategory = activeCategory;
+  $('categoryTabs').style.setProperty('--active-tab', String(activeCategory));
+  $('catalog').addEventListener('animationend', e => {
+    if (e.animationName === 'tab-panel-in') e.currentTarget.classList.remove('tab-slide');
+  });
+  function setCategory(index) {
+    activeCategory=index;
+    topic=null; selected=null;
+    $('notice').textContent='';
+    render();
+    $('categoryTabs').children[index].focus({preventScroll:true});
+  }
+  library.groups.forEach((group,index)=>{
+    const tab=button(tabNames[index],()=>setCategory(index));
+    tab.id='category-tab-'+index;
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls','categoryPanel');
+    tab.onkeydown=e=>{
+      const last=tabNames.length-1;
+      const next={ArrowRight:(index+1)%tabNames.length,ArrowLeft:(index+last)%tabNames.length,Home:0,End:last}[e.key];
+      if(next!==undefined){e.preventDefault();setCategory(next);}
+    };
+    $('categoryTabs').append(tab);
+  });
+  const archiveSearchIndex = new WeakMap();
+  function archiveFields(node) {
+    if (!archiveSearchIndex.has(node)) {
+      const normalized=value=>String(value || '').normalize('NFKC').toLowerCase();
+      archiveSearchIndex.set(node,{
+        title:normalized(node.title),
+        context:[node.scene,node.region,node.state,node.isTestMemory?'测试记忆 示例':''].map(normalized).join(' '),
+        body:[node.summary,node.evidence].map(normalized).join(' ')
+      });
+    }
+    return archiveSearchIndex.get(node);
+  }
+  // Allow a short fragment such as “休眠耗” to match “休眠低功耗”.
+  function nearbyLetters(text,word) {
+    if (word.length<2) return false;
+    for (let start=text.indexOf(word[0]);start>=0;start=text.indexOf(word[0],start+1)) {
+      let position=start, index=1;
+      while (index<word.length) {
+        const next=text.indexOf(word[index],position+1);
+        if (next<0 || next-position>4 || next-start-index>4) break;
+        position=next; index++;
+      }
+      if (index===word.length) return true;
+    }
+    return false;
+  }
+  function archiveMatches(nodes) {
+    const query=$('archiveQuery').value.normalize('NFKC').trim().toLowerCase();
+    if (!query) return nodes;
+    const words=[...new Set(query.replace(/(\p{Script=Han}+)/gu,' $1 ').match(/[\p{L}\p{N}]+/gu) || [])];
+    if (!words.length) return [];
+    const terms=words.map(word=>{
+      // A single missing or mistyped character is tolerated in longer title words.
+      const variants=word.length>=4 && word.length<=16
+        ? Array.from({length:word.length},(_,i)=>word.slice(0,i)+'.?'+word.slice(i+1))
+        : [];
+      return {word,near:variants.length?new RegExp(variants.join('|'),'u'):null};
+    });
+    function relevance(fields,{word,near}) {
+      if (fields.title===word) return 18;
+      if (fields.title.includes(word)) return 12;
+      if (fields.context.includes(word)) return 8;
+      if (fields.body.includes(word)) return 6;
+      if (nearbyLetters(fields.title,word)) return 5;
+      if (near && near.test(fields.title)) return 3;
+      return nearbyLetters(fields.context,word) ? 2 : 0;
+    }
+    const matches=[];
+    for (const node of nodes) {
+      const fields=archiveFields(node);
+      const scores=terms.map(term=>relevance(fields,term));
+      if (scores.every(Boolean)) matches.push({node,score:scores.reduce((sum,value)=>sum+value,0)});
+    }
+    return matches.sort((a,b)=>b.score-a.score).map(match=>match.node);
+  }
+  $('archiveQuery').addEventListener('input',()=>live?scheduleLiveSearch():render());
+  $('archiveQuery').addEventListener('keydown',event=>{
+    if (event.key==='Enter' && !event.isComposing) {
+      const first=$('catalog').querySelector('button');
+      if (first) { event.preventDefault(); first.click(); }
+    }
+  });
+  function drawArchiveResults(catalog,visible) {
+    const hasQuery=Boolean($('archiveQuery').value.trim());
+    $('archiveResultCount').textContent=(hasQuery?'匹配记忆':'全部记忆')+' · '+(live?live.page.matched:visible.length);
+    if (!visible.length) {
+      const message=(live?live.stats.forgotten.count:forgotten.size)?'没有匹配的记忆。试试更短的关键词。':'从记忆脑移入的记忆会出现在这里。';
+      catalog.append(element('p',message,'archive-empty'));
+      return;
+    }
+    for (const node of visible) {
+      const entry=nodeButton(node);
+      entry.classList.add('archive-result');
+      entry.onclick=()=>{
+        choose(node.id);
+        $('inspector').querySelector('.reclaim-memory')?.focus({preventScroll:true});
+      };
+      catalog.append(entry);
+    }
+  }
+  function drawCatalog(visible) {
+    const catalog = $('catalog');
+    catalog.replaceChildren();
+    const tabs=$('categoryTabs'), panel=$('categoryPanel');
+    tabs.hidden=archive;
+    const inspector=$('inspector');
+    if(archive && inspector!==panel.firstElementChild) panel.prepend(inspector);
+    if(!archive && inspector!==panel.lastElementChild) panel.append(inspector);
+    $('archiveSearch').hidden=!archive;
+    $('archiveResultCount').hidden=!archive;
+    catalog.classList.toggle('archive-results',archive);
+    panel.setAttribute('role',archive?'region':'tabpanel');
+    panel.setAttribute('aria-labelledby',archive?'archiveSearchTitle':'category-tab-'+activeCategory);
+    if (archive) {
+      catalog.classList.remove('tab-slide');
+      if(isLightMode()) drawArchiveResults(catalog,visible);
+      else $('archiveResultCount').hidden=true;
+      return;
+    }
+    tabs.style.setProperty('--active-tab', String(activeCategory));
+    if (activeCategory !== lastRenderedCategory) {
+      const dir = activeCategory > lastRenderedCategory ? 1 : -1;
+      lastRenderedCategory = activeCategory;
+      if (!motionPreference.matches) {
+        catalog.style.setProperty('--tab-shift', (dir * 16) + 'px');
+        catalog.classList.remove('tab-slide');
+        void catalog.offsetWidth;
+        catalog.classList.add('tab-slide');
+      }
+    }
+    [...$('categoryTabs').children].forEach((tab,index)=>{
+      tab.setAttribute('aria-selected',String(index===activeCategory));
+      tab.tabIndex=index===activeCategory?0:-1;
+    });
+    for (const item of library.groups[activeCategory].items) {
+      const matches=item.ids.map(id=>visible.find(n=>n.id===id)).filter(Boolean);
+      if (!matches.length) continue;
+      const b=button(undefined,()=>{
+        if(live && live.page.grouped){openCluster(matches[0]);return;}
+        topic=topic===item?null:item;
+        selected=null; spinning=false;
+        $('notice').textContent=topic?item.title+' · 匹配 '+matches.length+' 个记忆点':'已清除关联高亮';
+        render();
+        [...catalog.children].find(el=>el.dataset.title===item.title)?.focus({preventScroll:true});
+      },'topic');
+      b.dataset.title=item.title;
+      b.setAttribute('aria-pressed',String(topic===item));
+      const count=live?item.count:matches.length;
+      b.setAttribute('aria-label',item.title+'，关联 '+count+' 个记忆点');
+      const preview=matches.length===1?matches[0].summary:matches.slice(0,2).map(n=>n.title).join(' · ');
+      b.append(element('span',item.title),element('small',String(count).padStart(2,'0')),element('span',live&&live.page.grouped?item.region+' · '+preview:preview,'excerpt'));
+      catalog.append(b);
+    }
+    if (!catalog.childElementCount) catalog.append(element('p','当前范围内没有匹配条目。','muted'));
+  }
+  async function toggleForgotten(node) {
+    if(live){
+      if(mutating || transitioning)return;
+      mutating=true;
+      try {
+        const wasArchive=archive;
+        const receipt=await localAction(wasArchive?'memory.restore':'memory.archive',{id:node.id,expected_version:node.version});
+        if(wasArchive && receipt.status==='active') lastRecovered=node.id;
+        record(node.title+(wasArchive?(receipt.status==='active'?' · 已重拾，已送回记忆脑':' · 已重拾，等待复核'):' · 已移入遗忘层'));
+        await loadLivePage(liveParams());
+      }catch(error){$('notice').textContent=error.message;}
+      finally{mutating=false;}
+      return;
+    }
+    if (archive) {forgotten.delete(node.id);lastRecovered=node.id;} else forgotten.add(node.id);
+    selected = null; topic = null;
+    record(node.title + (archive ? ' · 已重拾，已送回记忆脑' : ' · 已移入遗忘层'));
+    render();
+  }
+  function drawInspector(visible) {
+    const inspector = $('inspector');
+    inspector.replaceChildren(); inspector.hidden = !topic && !selected;
+    if (topic) {
+      inspector.append(element('h3',topic.title+' · 关联记忆'));
+      const links = element('div',undefined,'matches');
+      visible.filter(n => topic.ids.includes(n.id)).forEach(n => links.append(nodeButton(n)));
+      inspector.append(links);
+    }
+    if (!selected) return;
+    const node = byId.get(selected);
+    const depth=element('small',(node.isTestMemory?'示例深度 ':'AI 深度 ')+Math.round(node.depth*100)+' / 100');
+    if (!node.isTestMemory) depth.title=library.depthAssessment.method;
+    inspector.append(element('small',node.region+'　/　'+node.state),element('h3',node.title),depth,element('p',node.scene),element('p',node.summary));
+    if (archive) {
+      inspector.append(button('重拾记忆',()=>{
+        toggleForgotten(node);
+        $('archiveQuery').focus({preventScroll:true});
+      },'quiet reclaim-memory'));
+    }
+    const evidence = element('details');
+    const excerpt=element('p',node.evidence);
+    excerpt.dataset.role='source-excerpt';
+    evidence.append(element('summary',node.isTestMemory?'查看测试样例说明':'查看来源证据'),excerpt);
+    inspector.append(evidence);
+    if(live){
+      const manage=element('a','管理这条记忆','source-note');
+      manage.href='/?'+new URLSearchParams({project:live.project,id:node.id});
+      inspector.append(manage);
+    }
+    if(node.sourcePath){
+      const source = element('a','打开原文 · '+node.title,'source-note');
+      const pathParts=node.sourcePath.replaceAll('\\','/').split('/');
+      source.href='file:///'+pathParts.map((part,i)=>i?encodeURIComponent(part):part).join('/');
+      source.target='_blank'; source.rel='noopener'; source.title=node.sourcePath;
+      inspector.append(source);
+    }
+    if (archive) return;
+    const neighbors=new Map(library.nodes.filter(record=>forgotten.has(record.id)===archive).map(record=>[record.id,record]));
+    const citations=library.edges.filter(edge=>
+      (edge.from===selected && neighbors.has(edge.to)) || (edge.to===selected && neighbors.has(edge.from)));
+    if(citations.length){
+      const related=element('details'),links=element('div',undefined,'matches');
+      related.append(element('summary','文档引用 · '+citations.length));
+      for(const edge of citations){
+        const outgoing=edge.from===selected;
+        const target=neighbors.get(outgoing?edge.to:edge.from);
+        const link=nodeButton(target);
+        link.onclick=()=>{
+          if(!scope().some(record=>record.id===target.id)){ $('query').value=''; $('region').value=''; }
+          topic=null;choose(target.id);
+        };
+        link.textContent=(outgoing?'引用 → ':'被引自 ← ')+target.title;
+        links.append(link);
+      }
+      related.append(links);inspector.append(related);
+    }
+    inspector.append(button('移入遗忘层',()=>toggleForgotten(node),'quiet'));
+  }
+  // CST in this Chinese project means Asia/Shanghai. A date-only record has day precision.
+  function moodPeriod(value) {
+    if (!value) return null;
+    const text=String(value).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+      const start=Date.parse(text+'T00:00:00+08:00');
+      return Number.isFinite(start)?{start,end:start+86400000-1}:null;
+    }
+    const at=Date.parse(text.replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}(?::\d{2})?) CST$/,'$1T$2+08:00'));
+    return Number.isFinite(at)?{start:at,end:at}:null;
+  }
+  function inferRecordMood(node) {
+    if (node.state==='目录') return null;
+    const period=moodPeriod(node.updated);
+    if (!period) return null;
+    const body=[node.title,node.summary,node.evidence].join('。');
+    const cues=[
+      ['愉悦',/松了口气|开心|欣慰|终于.{0,8}(?:成功|跑通|解决)|实机验证通过|验收通过|问题已解决|复测通过/],
+      ['专注',/根因|定位到|逐项|排查|故障诊断|对照验证|交叉验证|复现路径/],
+      ['平静',/例行|复盘|收尾|资料整理|整理归档|归档流程|清单整理|交付清单/]
+    ];
+    for (const [kind,pattern] of cues) {
+      for (const match of body.matchAll(new RegExp(pattern,'g'))) {
+        if (/待|尚未|未|需要|确认是否|不能证明/.test(body.slice(Math.max(0,match.index-5),match.index))) continue;
+        return {kind,source:node.id,period,basis:match[0],inferred:true};
+      }
+    }
+    return null;
+  }
+  const statedMoods=(library.moods||[]).map(m=>({...m,period:moodPeriod(m.at)}))
+    .filter(m=>m.period && Object.hasOwn(moodColors,m.kind));
+  const explicitSources=new Set(statedMoods.map(m=>m.source));
+  const moodSamples=live?[]:statedMoods.concat(library.nodes.filter(node=>!node.isTestMemory && !explicitSources.has(node.id)).map(inferRecordMood).filter(Boolean));
+  function drawMoods() {
+    const rows = $('moodRows'); rows.replaceChildren();
+    const active=moodSamples.filter(m=>forgotten.has(m.source)===archive && m.period.end<=demoTime);
+    const inferred=active.filter(m=>m.inferred);
+    const basis=$('moodBasis'); basis.replaceChildren();
+    if(live){
+      const m=live.page.moods;
+      basis.append(element('p','本层杏仁核记录中，用户自述 '+m.stated+' 条，标注为推测 '+m.inferred+' 条。同一轮优先使用自述。'));
+    }else{
+    basis.append(element('p','截至快照日期，自述 '+(active.length-inferred.length)+' 条，记录推测 '+inferred.length+' 条。按笔记更新时间统计，日期精度不足时只计入完整覆盖该日的窗口。'));
+    basis.append(element('p','本地试算将排查、收尾、复测通过等工作线索分别映射为专注、平静、愉悦。每份笔记最多贡献一次推测，自述优先。'));
+    for (const kind of Object.keys(moodColors)) {
+      const sample=inferred.filter(m=>m.kind===kind).sort((a,b)=>b.period.end-a.period.end)[0];
+      if (sample) basis.append(element('p',kind+' · 「'+sample.basis+'」 · '+byId.get(sample.source).title));
+    }
+    }
+    const palette=live?{...moodColors,紧张:'#e4a878',低落:'#809cbe',其他:'#9da8b8'}:moodColors;
+    let windowIndex=0;
+    for (const [label, duration] of [['最近 1 小时',3600000],['最近 7 天',7*86400000],['全部',Infinity]]) {
+      const dataset = active.filter(m=>m.period.start>demoTime-duration);
+      const counts=live?live.page.moods.windows[windowIndex++]:null;
+      const total=counts?Object.values(counts).reduce((a,b)=>a+b,0):dataset.length;
+      const row = element('div',undefined,'mood-row');
+      const caption = element('div',undefined,'mood-caption');
+      caption.append(element('span',label),element('small','暂无样本'));
+      const meter = element('div',undefined,'meter');
+      const desc = [];
+      let mostFrequent = '', largest = 0;
+      for (const [kind,color] of Object.entries(palette)) {
+        const number = counts?(counts[kind]||0):dataset.filter(m => m.kind === kind).length;
+        if (number > largest) { mostFrequent = kind; largest = number; }
+        const percent = total ? 100*number/total : 0;
+        const segment = element('i');
+        segment.style.setProperty('--fill',percent+'%');
+        segment.style.setProperty('--tone',color);
+        segment.title = kind+' '+number+' 条';
+        meter.append(segment);
+        desc.push(kind+' '+percent.toFixed(0)+'%');
+      }
+      meter.setAttribute('role','img'); meter.setAttribute('aria-label',label+'：'+desc.join('，'));
+      meter.title = desc.join(' · ');
+      if (total) caption.lastChild.textContent = mostFrequent+' '+Math.round(100*largest/total)+'% · '+total+' 条';
+      row.append(caption,meter); rows.append(row);
+    }
+    if(live){
+      const key=$('moodKey');key.replaceChildren();
+      for(const [kind,color] of Object.entries(palette)){
+        if(!live.page.moods.windows[2][kind])continue;
+        const tag=element('span'),dot=element('i');dot.style.backgroundColor=color;
+        tag.append(dot,document.createTextNode(kind));key.append(tag);
+      }
+    }
+  }
+  function renderReadingList(visible) {
+    const grouped=!archive && live?.page.grouped;
+    const items=topic ? visible.filter(node=>topic.ids.includes(node.id)) : visible;
+    $('readingTitle').textContent=archive?'遗忘层':topic?topic.title:grouped?'记忆主题':'记忆库';
+    $('readingCount').textContent=(live && live.page.units>live.page.limit?'本页 ':'')+items.length+(grouped?' 个主题':' 条记忆');
+    const rows=document.createDocumentFragment();
+    for(const node of items){
+      const row=element('button',undefined,'reading-row');
+      row.type='button'; row.dataset.id=node.id;
+      row.setAttribute('aria-pressed',String(node.id===selected));
+      row.append(element('strong',grouped?node.group:node.title),
+        element('small',[node.region,grouped?node.section:node.group,grouped?node.count+' 条记忆':node.state].filter(Boolean).join(' · ')));
+      rows.append(row);
+    }
+    if(!items.length) rows.append(element('p',archive&&!$('archiveQuery').value.trim()?'移入遗忘层的记忆会出现在这里。':'当前范围没有匹配的记忆。'));
+    $('readingList').replaceChildren(rows);
+  }
+  $('readingList').onclick=event=>{
+    const row=event.target.closest('.reading-row');
+    if(row) choose(row.dataset.id);
+  };
+  function render() {
+    const visible = scope();
+    if (selected && !visible.some(n => n.id === selected)) selected = null;
+    if (topic && !visible.some(n => topic.ids.includes(n.id))) topic = null;
+    const ids = new Set(visible.map(n=>n.id));
+    const edges = library.edges.filter(e=>ids.has(e.from)&&ids.has(e.to));
+    let highlighted = topic ? topic.ids.filter(id=>ids.has(id)) : [];
+    if (!topic && selected) highlighted = [...new Set([selected,...edges.filter(e=>e.from===selected||e.to===selected).map(e=>e.from===selected?e.to:e.from)])];
+    const layerRecords=library.nodes.filter(node=>forgotten.has(node.id)===archive);
+    const totals=live?.stats[archive?'forgotten':'active'];
+    $('nodeCount').textContent=String(totals?totals.count:layerRecords.length).padStart(2,'0');
+    $('nodeCountLabel').textContent=archive?'遗忘记忆点':'活跃记忆点';
+    $('layerName').textContent=archive?(isLightMode()?'遗忘星空 · 本地知识库':'遗忘层 · 本地知识库'):live?'本地记忆库':'本地知识库快照';
+    const {facts,pending}=evidenceTotals(layerRecords);
+    $('factCount').textContent=totals?totals.facts:facts;
+    $('pendingCount').textContent=totals?totals.pending:pending;
+    const layerLabel=archive?'遗忘记忆':'活跃记忆';
+    $('factCount').parentElement.title=layerLabel+'中标注为事实的条目总数';
+    $('pendingCount').parentElement.title=layerLabel+'中标注为待验证或未验证的条目总数';
+    $('archive').textContent=archive?'← 返回记忆脑':'遗忘层　'+(live?live.stats.forgotten.count:forgotten.size)+'　›';
+    $('archive').setAttribute('aria-pressed',String(archive));
+    $('query').parentElement.hidden=archive;
+    $('region').hidden=archive;
+    $('browse').hidden=archive;
+    $('detailView').hidden=archive;
+    $('brain').setAttribute('aria-label',archive?'遗忘星空。拖动旋转，点选记忆星；也可使用右侧搜索或键盘方向键。':'六脑区三维模型。方向键旋转，数字键一至六选择旋转轴。也可用右栏或记忆列表选择节点。');
+    document.querySelector('.stage').setAttribute('aria-label',isLightMode()?(archive?'遗忘星空':'脑区交互视图'):'记忆列表');
+    const isListing=isLightMode() && !archive && (showList || !!$('query').value.trim() || !!$('region').value);
+    const result = $('searchResults'); result.replaceChildren(); result.hidden = !isListing;
+    if (isListing) {
+      result.append(element('small','当前结果 · '+visible.length));
+      visible.forEach(n=>result.append(nodeButton(n)));
+      if (!visible.length) result.append(element('p',archive?'遗忘层中没有匹配的记忆。':'没有匹配记忆，试试其他关键词。'));
+    }
+    $('browse').setAttribute('aria-expanded',String(isListing));
+    $('browse').textContent = showList?'收起列表':'记忆列表';
+    $('logList').replaceChildren(...logs.slice(0,3).map(log=>{
+      const li = element('li');
+      const time = element('time',new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai',hour12:false}).format(new Date(log.at)));
+      const description=element('span',log.text);
+      description.title=log.text;
+      time.dateTime = log.at; li.append(time,description); return li;
+    }));
+    updateMotion(); drawMoods(); drawCatalog(visible); drawInspector(visible);
+    if(live) drawLiveNavigation();
+    if(!isLightMode()){
+      $('scopeNote').textContent=(archive?'遗忘层':'当前范围')+' '+(live?live.page.matched:visible.length)+' 条记忆';
+      renderReadingList(visible);
+      return;
+    }
+    if(archive){
+      $('scopeNote').textContent='遗忘层 '+(live?live.page.matched:layerRecords.length)+' · 图中 '+visible.length;
+      lastSceneState={nodes:visible,edges:[],highlighted:selected?[selected]:[],selected,spinning,archive:true};
+      scene?.setState(lastSceneState);
+      return;
+    }
+    // Keep the overview readable; search and the lists always cover the full active snapshot.
+    const drawn=new Map(),limit=48;
+    function take(id){if(ids.has(id) && drawn.size<limit) drawn.set(id,byId.get(id));}
+    if(selected) take(selected);
+    highlighted.forEach(take);
+    const orderedGroups=[library.groups[activeCategory],...library.groups.filter((_,i)=>i!==activeCategory)];
+    for(const group of orderedGroups) for(const item of group.items) {
+      if(drawn.size>=limit*2/3) break;
+      const representative=item.ids.find(id=>ids.has(id));
+      if(representative) take(representative);
+    }
+    for(const e of edges) {if(drawn.has(e.from)) take(e.to); else if(drawn.has(e.to)) take(e.from);}
+    visible.forEach(n=>take(n.id));
+    const visibleEdges=edges.filter(e=>drawn.has(e.from) && drawn.has(e.to));
+    $('scopeNote').textContent=(archive?'遗忘层':'当前范围')+' '+visible.length+' · 图中 '+drawn.size;
+    if(live) $('scopeNote').textContent=live.page.grouped?'按脑区和主题聚合 · '+live.page.units+' 组':'当前范围 '+live.page.matched+' · 图中 '+drawn.size;
+    lastSceneState = {nodes:[...drawn.values()],edges:visibleEdges,highlighted:highlighted.filter(id=>drawn.has(id)),selected,spinning,archive};
+    scene?.setState(lastSceneState);
+  }
+  for (const region of library.regions) {
+    $('region').add(new Option(region.name,region.name));
+  }
+  for (const [mood,color] of Object.entries(moodColors)) {
+    const tag=element('span'),dot=element('i');dot.style.backgroundColor=color;
+    tag.append(dot,document.createTextNode(mood));$('moodKey').append(tag);
+  }
+  $('region').onchange=$('query').oninput=()=>{if(live){scheduleLiveSearch();return;}selected=null;topic=null;render()};
+  let transitioning=false, brainView=null, lastRecovered=null;
+  let liveNext=null,activeParams=null,requestNumber=0,searchTimer,mutating=false;
+  const liveNav=live?element('nav',undefined,'stage-controls'):null;
+  if(live){
+    liveNav.setAttribute('aria-label','图谱分页');liveNav.id='atlasPaging';
+    liveNav.style.cssText='flex-wrap:wrap;gap:5px;align-items:center;margin:0;font-size:11px';
+    $('scopeNote').parentElement.after(liveNav);
+    document.querySelector('.experiment-label').textContent='自述与推测';
+  }
+  function liveParams(){
+    const {offset,region,group,section,query}=live.page;
+    return {offset,region,group,section,query};
+  }
+  function applyLivePage(batch,isArchive){
+    library.nodes=batch.nodes;library.edges=batch.edges;library.groups=batch.groups;
+    live.stats=batch.stats; live.page=batch.page;
+    byId.clear();forgotten.clear();
+    for(const n of batch.nodes){byId.set(n.id,n);if(isArchive)forgotten.add(n.id);}
+    if(!isArchive){$('region').value=batch.page.region;$('query').value=batch.page.query;if(isLightMode())scene?.refreshPositions();}
+  }
+  async function loadLivePage(params){
+    if(transitioning)return;
+    const number=++requestNumber,layer=archive;
+    try {
+      const batch=await localAction(layer?'atlas.forgotten':'atlas.active',{project:live.project,...params});
+      if(number!==requestNumber || layer!==archive || transitioning)return;
+      selected=null;topic=null;
+      applyLivePage(batch,layer);render();
+    }catch(error){if(number===requestNumber)$('notice').textContent=error.message;}
+  }
+  function scheduleLiveSearch(){
+    ++requestNumber;clearTimeout(searchTimer);
+    const params={offset:0,query:(archive?$('archiveQuery'):$('query')).value,region:archive?'':$('region').value};
+    searchTimer=setTimeout(()=>loadLivePage(params),130);
+  }
+  function openCluster(node){
+    loadLivePage({region:node.region,group:node.group,section:node.section,offset:0});
+  }
+  function drawLiveNavigation(){
+    liveNav.replaceChildren();
+    const p=live.page,pages=Math.ceil(p.units/p.limit);
+    liveNav.hidden=pages<2&&!p.group;
+    if(p.group){
+      const reset=button('‹ 全部主题',()=>{loadLivePage({offset:0});},'quiet');
+      reset.title=p.region+' · '+p.group;liveNav.append(reset);
+    }
+    if(pages>1){
+      const prev=button('上一页',()=>loadLivePage({...liveParams(),offset:p.offset-p.limit}),'quiet');
+      const next=button('下一页',()=>loadLivePage({...liveParams(),offset:p.offset+p.limit}),'quiet');
+      prev.disabled=p.offset===0;next.disabled=p.offset+p.limit>=p.units;
+      const index=element('span',(1+p.offset/p.limit)+' / '+pages);
+      liveNav.append(prev,index,next);
+    }
+  }
+  function switchLayer(toArchive){
+    archive=toArchive;selected=null;topic=null;showList=false;
+    $('archiveQuery').value='';
+    if(live && liveNext){applyLivePage(liveNext,toArchive);liveNext=null;}
+    $('notice').textContent='';
+    if(toArchive){
+      spinning=!motionPreference.matches;
+    }else if(brainView){
+      ({selected,topic,showList,spinning,activeCategory}=brainView);
+      if(lastRecovered){
+        selected=lastRecovered; topic=null; spinning=false;
+        if(!scope().some(n=>n.id===selected)){ $('query').value=''; $('region').value=''; }
+        const category=library.groups.findIndex(group=>group.items.some(item=>item.ids.includes(selected)));
+        if(category>=0) activeCategory=category;
+      }
+    }
+    render();
+  }
+  $('archive').onclick=async ()=>{
+    if(transitioning || (live&&mutating))return;
+    const toArchive=!archive;
+    if(live){
+      transitioning=true;
+      ++requestNumber;clearTimeout(searchTimer);
+      try{
+        if(toArchive)activeParams=liveParams();
+        const params=toArchive?{}:lastRecovered?{focus:lastRecovered}:activeParams;
+        liveNext=await localAction(toArchive?'atlas.forgotten':'atlas.active',{project:live.project,...params});
+      }catch(error){$('notice').textContent=error.message;return;}
+      finally{transitioning=false;}
+    }
+    if(toArchive){
+      brainView={selected,topic,showList,spinning,activeCategory};
+      lastRecovered=null;
+    }
+    transitioning=true;
+    const viewport=$('brain').parentElement;
+    const bounds=viewport.getBoundingClientRect();
+    if(isLightMode() && matchMedia('(max-width:900px)').matches && (bounds.top < -50 || bounds.top > innerHeight*.6)){
+      viewport.scrollIntoView({block:'center',behavior:'instant'});
+    }
+    const main=document.querySelector('main.console');
+    main.inert=true;
+    const finishTransition=()=>{
+      transitioning=false;main.inert=false;
+      if(document.activeElement?.localName!=='memory-appearance')
+        (toArchive?$('archiveQuery'):$('archive')).focus({preventScroll:true});
+    };
+    try{
+      if(isLightMode()) animateLayerTransition(toArchive,()=>switchLayer(toArchive),finishTransition);
+      else {switchLayer(toArchive);finishTransition();}
+    }catch(error){
+      if(archive!==toArchive) switchLayer(toArchive);
+      finishTransition();
+    }
+  };
+  $('browse').onclick=()=>{showList=!showList;render();if(showList)$('query').focus()};
+  $('motion').onclick=()=>{spinning=!spinning;render()};
+  $('detailView').onclick=()=>{
+    const enabled=$('detailView').getAttribute('aria-pressed')!=='true';
+    $('detailView').setAttribute('aria-pressed',String(enabled));
+    scene?.setDetailView(enabled);
+  };
+  $('reset').onclick=()=>{scene?.reset();$('detailView').setAttribute('aria-pressed','false');$('notice').textContent='已复位视角'};
+  $('brain').onkeydown=e=>{
+    if (/^[1-6]$/.test(e.key)) {axis=Number(e.key)-1;$('notice').textContent='旋转轴 '+e.key+' · 按方向键旋转';}
+    else if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
+      e.preventDefault();spinning=false;render();
+      scene?.rotateAxis(axis,['ArrowLeft','ArrowDown'].includes(e.key)?-.12:.12);
+    }
+  };
+  function applyAppearance(){
+    const light=isLightMode();
+    if(scene){
+      if(light) scene.refreshPositions();
+      scene.setVisible(light);
+    }else if(light){
+      if($('brain').getContext('2d'))scene=window.createBrainScene($('brain'),{onSelect:choose,onRotate:index=>{
+        if(Number.isInteger(index))axis=index;spinning=false;updateMotion();
+        scene.setState({...lastSceneState,spinning});
+      }});
+      else {
+        showList=true;spinning=false;$('brain').parentElement.hidden=true;
+        for(const id of ['motion','detailView','reset']) $(id).disabled=true;
+        $('notice').textContent='使用记忆列表查看条目';
+      }
+    }
+    render();
+  }
+  window.addEventListener('memory-appearance-change',applyAppearance);
+  window.addEventListener('pagehide',event=>{if(!event.persisted)scene?.destroy();});
+  motionPreference.addEventListener('change',()=>{if(motionPreference.matches){spinning=false;render()}});
+  applyAppearance();
+})();
+
+
+</script>
+</body></html>

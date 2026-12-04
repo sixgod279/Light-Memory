@@ -1,0 +1,4 @@
+interface:
+  display_name: "记忆之光"
+  short_description: "检索与维护本地工程记忆、Obsidian 原件、事务归档和私有仓库同步"
+  default_prompt: "使用 $light-memory 检索、记录或维护当前项目的工程知识。"

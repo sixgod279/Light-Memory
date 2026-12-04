@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "turn_budget": 800,
+  "short_packet_budget": 240,
+  "maximum_budget": 16000,
+  "routes": {
+    "skip": ["chat", "greeting", "ack", "寒暄", "回执"],
+    "resume": ["resume", "continue", "续接", "继续"],
+    "writing": ["write", "writing", "rewrite", "design", "imitate_voice", "写作", "改写", "设计", "模仿我的表达"],
+    "design": ["design", "设计"]
+  },
+  "detail_fields": ["title", "summary", "content", "steps", "verification", "conditions", "evidence", "goal", "tried", "result", "todo", "refs"]
+}
